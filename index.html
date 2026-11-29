@@ -1,0 +1,372 @@
+<title>Mazey Blazey</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Music by Mazey Blazey from EMB Studio. Songs about identity, connection and healing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@500;600;700&display=swap">
+<style>
+/* Layout: one phone-width column; hero photo up top, glass cards below on a black-to-red-glow background taken from the photo. */
+:root{
+  /* Coral Red palette (style-guides) */
+  --red-1:#D92332; --red-2:#B51D2A; --red-3:#8C1620; --red-4:#631017; --red-5:#3B090D;
+  --shine:#FFD6DA;            /* highlight used for the metallic sheen */
+  --ink:#EEEAE3;              /* main text: warm off-white */
+  --ink-soft:#BDB7AE;         /* secondary text: dimmer off-white */
+  --glass:rgba(255,236,238,.09);
+  --glass-hi:rgba(255,236,238,.16);
+  --glass-line:rgba(255,214,218,.28);
+  --display:"Rajdhani",ui-sans-serif,system-ui,sans-serif;
+  --headline:"Orbitron","Rajdhani",ui-sans-serif,system-ui,sans-serif;
+  --body:"Rajdhani",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:linear-gradient(180deg,var(--red-1),var(--red-5))}
+/* Page background matches the hero photo: pure black on the left, a red/coral glow on the right. */
+body{
+  margin:0;min-height:100vh;color:var(--ink);font-family:var(--body);font-weight:500;font-size:17px;line-height:1.45;
+  /* Coral Red palette top to bottom: brightest at the top of the page, darkest at the bottom */
+  background:linear-gradient(180deg,var(--red-1) 0%,var(--red-2) 25%,var(--red-3) 50%,var(--red-4) 75%,var(--red-5) 100%);
+}
+main{isolation:isolate}
+.wrap{
+  width:100%;max-width:440px;margin:0 auto;display:flex;flex-direction:column;gap:18px;
+  padding-block:0 40px;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* Metallic text: palette reds with a pale highlight band */
+.chrome{
+  background:linear-gradient(180deg,#fff 0%,var(--shine) 30%,var(--red-1) 52%,var(--shine) 70%,#fff 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+
+/* Hero photo: full column width, edges fade into the page so it blends in */
+.profile{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.hero{
+  position:relative;width:calc(100% + 32px);margin:0 -16px;aspect-ratio:4/5;overflow:hidden;
+  -webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 100%);
+          mask-image:linear-gradient(180deg,#000 72%,transparent 100%);
+}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block}
+.hero-text{margin-top:-96px;position:relative;display:flex;flex-direction:column;align-items:center;gap:10px}
+@media (min-width:480px){
+  /* Wider screens: soften the photo's side edges and spread its red glow out past the right edge */
+  .profile{position:relative}
+
+  .hero{margin-top:0}
+
+}
+h1{font-family:var(--headline);font-weight:900;font-size:clamp(1.9rem,9vw,2.4rem);text-transform:uppercase;letter-spacing:.04em;line-height:1;padding:0 .1em .06em;filter:drop-shadow(0 0 18px rgba(244,118,90,.45)) drop-shadow(0 3px 0 rgba(59,9,13,.9));margin:6px 0 0;text-wrap:balance}
+.handle{font-family:var(--display);font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-soft);margin:0}
+.bio{margin:2px 0 0;max-width:32ch;color:var(--ink);opacity:.92;text-wrap:balance}
+.tags{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:4px;padding:0;list-style:none}
+.tags li{font-size:.72rem;letter-spacing:.06em;padding:3px 10px;border-radius:999px;background:var(--glass);border:1px solid var(--glass-line);color:var(--ink-soft)}
+
+/* Glass surfaces */
+.glass{
+  position:relative;border-radius:22px;
+  background:linear-gradient(160deg,var(--glass-hi),var(--glass) 45%,rgba(59,9,13,.25));
+  border:1px solid var(--glass-line);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 18px 40px rgba(25,0,4,.45);
+}
+
+/* Player */
+.player{padding:16px;display:grid;gap:14px}
+.eyebrow{font-family:var(--display);font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);margin:0;display:flex;justify-content:space-between}
+.now{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center}
+.cover{width:96px;height:96px;border-radius:14px;object-fit:cover;display:block;box-shadow:0 8px 20px rgba(20,0,3,.5),0 0 0 1px rgba(255,214,218,.25);transition:transform .35s ease}
+.now.swap .cover{transform:scale(.94)}
+.meta{min-width:0}
+.title{font-family:var(--headline);font-weight:700;font-size:1.02rem;line-height:1.2;margin:0;letter-spacing:.03em}
+.genre{margin:4px 0 0;font-size:.82rem;color:var(--ink-soft)}
+.full{display:inline-block;margin-top:6px;font-size:.78rem;color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,214,218,.5)}
+.bar{height:6px;border-radius:999px;background:rgba(255,236,238,.14);overflow:hidden;cursor:pointer}
+.bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red-1),var(--shine));border-radius:inherit}
+.times{display:flex;justify-content:space-between;font-size:.72rem;color:var(--ink-soft);font-variant-numeric:tabular-nums;margin-top:-8px}
+.controls{display:flex;justify-content:center;align-items:center;gap:22px}
+.ctl{
+  display:grid;place-items:center;width:48px;height:48px;border-radius:50%;cursor:pointer;color:var(--ink);
+  background:var(--glass);border:1px solid var(--glass-line);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  transition:background .2s, transform .15s;
+}
+.ctl:hover{background:var(--glass-hi)}
+.ctl:active{transform:scale(.94)}
+.ctl svg{width:20px;height:20px;fill:currentColor}
+.ctl.play{
+  width:64px;height:64px;border:0;color:var(--red-5);
+  background:radial-gradient(circle at 35% 28%,#fff 0%,var(--shine) 28%,#E56A74 58%,var(--red-1) 80%,var(--red-3) 100%);
+  box-shadow:inset 0 -3px 6px rgba(59,9,13,.45),inset 0 2px 3px rgba(255,255,255,.7),0 8px 22px rgba(217,35,50,.45);
+}
+.ctl.play svg{width:24px;height:24px}
+.dots{display:flex;justify-content:center;gap:6px}
+.dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,236,238,.3);transition:width .25s,background .25s}
+.dots i.on{width:18px;border-radius:999px;background:var(--shine)}
+.note{margin:0;font-size:.75rem;color:var(--ink-soft);text-align:center}
+
+/* Link buttons */
+.links{display:grid;gap:10px}
+.btn{
+  display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 16px;border-radius:16px;
+  color:var(--ink);text-decoration:none;font-family:var(--display);font-weight:500;font-size:1rem;
+  background:linear-gradient(160deg,var(--glass-hi),var(--glass));
+  border:1px solid var(--glass-line);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18);
+  transition:transform .15s, background .2s;
+}
+.btn:hover{background:linear-gradient(160deg,rgba(255,236,238,.24),var(--glass-hi))}
+.btn:active{transform:scale(.985)}
+.btn .ico{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:none;background:rgba(59,9,13,.45);border:1px solid var(--glass-line)}
+.btn .ico svg{width:18px;height:18px;fill:var(--ink)}
+.btn .label{flex:1;min-width:0}
+.btn small{display:block;font-family:var(--body);font-weight:400;font-size:.74rem;color:var(--ink-soft)}
+.btn .arrow{opacity:.6}
+
+/* Support card */
+.support{padding:18px;display:grid;gap:12px;text-align:center}
+.support h2{font-family:var(--headline);font-weight:900;font-size:1.3rem;text-transform:uppercase;margin:0;letter-spacing:.06em;padding:0 .1em .06em;filter:drop-shadow(0 0 12px rgba(244,118,90,.4))}
+.support p{margin:0;color:var(--ink);opacity:.9;text-wrap:balance}
+.pay{
+  display:flex;justify-content:center;align-items:center;gap:10px;min-height:54px;border-radius:16px;text-decoration:none;
+  font-family:var(--display);font-weight:700;font-size:1.05rem;color:var(--red-5);
+  background:linear-gradient(180deg,#fff 0%,var(--shine) 22%,#EE8A92 50%,var(--red-1) 51%,#E8545F 78%,var(--shine) 100%);
+  box-shadow:inset 0 1px 0 #fff,inset 0 -2px 4px rgba(59,9,13,.35),0 10px 24px rgba(217,35,50,.4);
+  transition:transform .15s, filter .2s;
+}
+.pay:hover{filter:brightness(1.05)}
+.pay:active{transform:scale(.985)}
+.pay svg{width:18px;height:18px;fill:currentColor}
+.pay .pp{width:auto;height:24px;display:block}
+.fine{font-size:.72rem;color:var(--ink-soft)}
+
+footer{text-align:center;font-size:.72rem;color:var(--ink-soft);letter-spacing:.08em;margin-top:6px}
+
+a:focus-visible,button:focus-visible,.bar:focus-visible{outline:2px solid var(--shine);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Liquid glass: thicker blur, a wet gloss on top, a bright rim that catches light, and a slow sheen that drifts across */
+.glass,.btn,.ctl:not(.play),.tags li{
+  position:relative;isolation:isolate;overflow:hidden;
+  background:
+    radial-gradient(140% 90% at 20% -10%, rgba(255,255,255,.20), transparent 55%),
+    radial-gradient(120% 80% at 110% 120%, rgba(244,118,90,.16), transparent 60%),
+    linear-gradient(160deg, rgba(255,236,238,.12), rgba(255,236,238,.04) 50%, rgba(59,9,13,.22));
+  border:1px solid rgba(255,230,232,.22);
+  -webkit-backdrop-filter:blur(28px) saturate(190%) brightness(1.08);
+          backdrop-filter:blur(28px) saturate(190%) brightness(1.08);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,.45),
+    inset 0 -1px 0 rgba(255,214,218,.12),
+    inset 0 0 22px rgba(255,214,218,.08),
+    inset 0 -14px 26px -18px rgba(244,118,90,.45),
+    0 20px 44px rgba(0,0,0,.5);
+}
+.btn{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.42),inset 0 -10px 20px -14px rgba(244,118,90,.45),inset 0 0 16px rgba(255,214,218,.07),0 10px 26px rgba(0,0,0,.4)}
+.ctl:not(.play),.tags li{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -6px 12px -8px rgba(244,118,90,.4)}
+/* rim light: brighter at the top-left and bottom-right, like light bending round a curved edge */
+.glass::before,.btn::before,.ctl:not(.play)::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1.2px;pointer-events:none;z-index:1;
+  background:linear-gradient(135deg,rgba(255,255,255,.75),rgba(255,255,255,.08) 28%,transparent 50%,rgba(255,170,160,.10) 72%,rgba(255,190,180,.55));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+}
+/* wet gloss + drifting sheen */
+.glass::after,.btn::after{
+  content:"";position:absolute;inset:-40% -60%;pointer-events:none;z-index:-1;
+  background:
+    radial-gradient(40% 22% at 50% 30%, rgba(255,255,255,.14), transparent 70%),
+    linear-gradient(105deg, transparent 38%, rgba(255,240,242,.13) 46%, rgba(255,255,255,.22) 50%, rgba(255,240,242,.13) 54%, transparent 62%);
+  animation:liquid 9s ease-in-out infinite;
+}
+.btn:nth-child(2)::after{animation-delay:-2.2s}.btn:nth-child(3)::after{animation-delay:-4.4s}.btn:nth-child(4)::after{animation-delay:-6.6s}
+.support::after{animation-delay:-3s}
+@keyframes liquid{
+  0%{transform:translate(-30%,-4%) rotate(0deg)}
+  50%{transform:translate(30%,4%) rotate(4deg)}
+  100%{transform:translate(-30%,-4%) rotate(0deg)}
+}
+.btn:hover{background:
+    radial-gradient(140% 90% at 20% -10%, rgba(255,255,255,.28), transparent 55%),
+    radial-gradient(120% 80% at 110% 120%, rgba(244,118,90,.24), transparent 60%),
+    linear-gradient(160deg, rgba(255,236,238,.18), rgba(255,236,238,.06) 50%, rgba(59,9,13,.2))}
+.btn:active{transform:scale(.975)}
+.btn > *,.glass > *{position:relative;z-index:2}
+.btn .ico{background:rgba(0,0,0,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+@media (prefers-reduced-motion:reduce){.glass::after,.btn::after{animation:none}}
+/* Buttons in the style-guide coral red (#D92332), keeping the liquid glass gloss on top */
+.btn,.ctl:not(.play){
+  background:
+    radial-gradient(140% 90% at 20% -10%, rgba(255,255,255,.30), transparent 55%),
+    linear-gradient(160deg, rgba(217,35,50,.92), rgba(181,29,42,.88) 55%, rgba(140,22,32,.92));
+  border-color:rgba(255,170,175,.45);
+}
+.btn:hover{background:
+    radial-gradient(140% 90% at 20% -10%, rgba(255,255,255,.38), transparent 55%),
+    linear-gradient(160deg, #E23140, rgba(217,35,50,.92) 55%, rgba(181,29,42,.95))}
+.btn small{color:rgba(238,234,227,.85)}
+.btn .arrow{opacity:.85}
+.btn .ico{background:rgba(59,9,13,.45)}
+.ctl.play{
+  color:var(--ink);
+  background:radial-gradient(circle at 35% 28%,#F07a83 0%,#E23140 30%,#D92332 60%,#B51D2A 85%,#8C1620 100%);
+  box-shadow:inset 0 -3px 6px rgba(59,9,13,.5),inset 0 2px 3px rgba(255,255,255,.45),0 8px 22px rgba(217,35,50,.5);
+}
+.pay{
+  color:var(--ink);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.32) 0%, rgba(255,255,255,.08) 48%, transparent 50%),
+    linear-gradient(180deg,#E23140 0%,#D92332 50%,#B51D2A 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 4px rgba(59,9,13,.4),0 10px 24px rgba(217,35,50,.45);
+}
+/* Genre tags: same coral red and liquid glass as the buttons */
+.tags li{
+  padding:4px 12px;color:var(--ink);font-weight:600;
+  background:
+    radial-gradient(140% 90% at 20% -10%, rgba(255,255,255,.30), transparent 55%),
+    linear-gradient(160deg, rgba(217,35,50,.92), rgba(181,29,42,.88) 55%, rgba(140,22,32,.92));
+  border-color:rgba(255,170,175,.45);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.42),inset 0 -6px 12px -8px rgba(244,118,90,.45),0 6px 16px rgba(0,0,0,.35);
+}
+.tags li::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1.2px;pointer-events:none;z-index:1;
+  background:linear-gradient(135deg,rgba(255,255,255,.75),rgba(255,255,255,.08) 28%,transparent 50%,rgba(255,170,160,.10) 72%,rgba(255,190,180,.55));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+}
+.tags li::after{
+  content:"";position:absolute;inset:-40% -60%;pointer-events:none;z-index:-1;
+  background:linear-gradient(105deg, transparent 38%, rgba(255,240,242,.13) 46%, rgba(255,255,255,.22) 50%, rgba(255,240,242,.13) 54%, transparent 62%);
+  animation:liquid 9s ease-in-out infinite;
+}
+.tags li:nth-child(2)::after{animation-delay:-2.2s}.tags li:nth-child(3)::after{animation-delay:-4.4s}.tags li:nth-child(4)::after{animation-delay:-6.6s}
+@media (prefers-reduced-motion:reduce){.tags li::after{animation:none}}
+
+/* Compact logo-only PayPal button */
+.pay{justify-self:center;min-height:44px;padding:0 26px;border-radius:14px}
+.pay .pp{height:20px}
+</style>
+
+<main class="wrap">
+  <header class="profile">
+    <div class="hero"><img src="img/mazey-hero-cutout.webp" alt="Mazey Blazey in a black cap and hoodie" width="800" height="1200" fetchpriority="high"></div>
+    <div class="hero-text">
+    <h1>Mazey Blazey</h1>
+    <p class="handle">EMB Studio</p>
+    <p class="bio">Raw, emotional songs about identity, connection and healing.</p>
+    <ul class="tags" aria-label="Genres">
+      <li>House</li><li>Techno</li><li>Rap</li><li>Dance-pop</li>
+    </ul>
+    </div>
+  </header>
+
+  <section class="glass player" aria-label="Song previews">
+    <p class="eyebrow"><span>Preview</span><span id="count">1 / 3</span></p>
+    <div class="now" id="now">
+      <img class="cover" id="cover" src="img/red-light-green-heart.jpg" alt="" width="96" height="96">
+      <div class="meta">
+        <p class="title" id="title">red light, green heart</p>
+        <p class="genre" id="genre">Soulful House</p>
+        <a class="full" id="full" href="https://suno.com/song/d89a4a70-96c7-46a8-82b7-41f2d4b1d2d9" target="_blank" rel="noopener">Hear the full song on Suno</a>
+      </div>
+    </div>
+    <div class="bar" id="bar" role="slider" tabindex="0" aria-label="Preview position" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0"><span id="fill"></span></div>
+    <div class="times"><span id="cur">0:00</span><span id="dur">0:30</span></div>
+    <div class="controls">
+      <button class="ctl" id="prev" aria-label="Previous song"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+      <button class="ctl play" id="play" aria-label="Play preview"><svg viewBox="0 0 24 24" id="playIco"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+      <button class="ctl" id="next" aria-label="Next song"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+    </div>
+    <div class="dots" id="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+    <p class="note" id="note" hidden>This preview couldn't play. Tap "Hear the full song on Suno" to listen.</p>
+    <audio id="audio" preload="metadata"></audio>
+  </section>
+
+  <nav class="links" aria-label="Listen and follow">
+    <a class="btn" href="https://suno.com/@emb_studio" target="_blank" rel="noopener">
+      <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v10.6A4 4 0 1 0 14 17V8h5V3z"/></svg></span>
+      <span class="label">Listen on Suno<small>All 8 songs, newest first</small></span><span class="arrow">↗</span>
+    </a>
+    <a class="btn" href="https://soundcloud.com/emma-mazey-blazey" target="_blank" rel="noopener">
+      <span class="ico"><svg viewBox="0 0 36 24"><path d="M17 8a8 8 0 0 1 14 4 5 5 0 0 1 0 10H17Z"/><path d="M3 16h2v6H3zm4-3h2v9H7zm4-2h2v11h-2z"/></svg></span>
+      <span class="label">SoundCloud<small>Stream and follow</small></span><span class="arrow">↗</span>
+    </a>
+    <a class="btn" href="https://mazeyblazey.bandcamp.com" target="_blank" rel="noopener">
+      <span class="ico"><svg viewBox="0 0 24 24"><path d="M8 6h14l-6 12H2z"/></svg></span>
+      <span class="label">Bandcamp<small>Buy and download tracks</small></span><span class="arrow">↗</span>
+    </a>
+    <a class="btn" href="https://x.com/emb_studio" target="_blank" rel="noopener">
+      <span class="ico"><svg viewBox="0 0 24 24"><path d="M2 2h5.5l5.4 7.2L19 2h3l-7.7 9 8 11h-5.5l-6-8-6.8 8H1l8.4-9.8L2 2Zm4 2 12 16h1.8L7.8 4Z"/></svg></span>
+      <span class="label">X<small>@emb_studio</small></span><span class="arrow">↗</span>
+    </a>
+  </nav>
+
+  <section class="glass support" aria-labelledby="support-h">
+    <h2 id="support-h">Support me</h2>
+    <p>This is a pay-what-you-feel link. Donate as little or as much as you believe my work is worth. Every bit helps me keep making music.</p>
+    <a class="pay" href="https://www.paypal.com/ncp/payment/R628BXLCG8WG4" target="_blank" rel="noopener" aria-label="Support me on PayPal">
+      <img class="pp" src="img/paypal-grey-white.png" alt="PayPal" width="300" height="88">
+    </a>
+    <span class="fine">Opens PayPal in a new tab. You choose the amount.</span>
+  </section>
+
+  <footer>© 2026 EMB Studio · Mazey Blazey</footer>
+</main>
+
+<script>
+(function(){
+  var tracks=[
+    {title:"red light, green heart",genre:"Soulful House",cover:"img/red-light-green-heart.jpg",src:"audio/red-light-green-heart.mp3",url:"https://suno.com/song/d89a4a70-96c7-46a8-82b7-41f2d4b1d2d9"},
+    {title:"No Clock, No Cage",genre:"Drill · Jungle · Rap",cover:"img/no-clock-no-cage.jpg",src:"audio/no-clock-no-cage.mp3",url:"https://suno.com/song/c261e473-cb79-40f7-8662-0f5b2fb97d67"},
+    {title:"A Little Sunshine",genre:"Tech House",cover:"img/a-little-sunshine.jpg",src:"audio/a-little-sunshine.mp3",url:"https://suno.com/song/4fa0e299-3531-4303-9127-4a0faf104d24"}
+  ];
+  var PREVIEW=30, i=0, playing=false;
+  var $=function(id){return document.getElementById(id)};
+  var audio=$("audio"), now=$("now"), dots=$("dots").children;
+  var PLAY='<path d="M7 4.5v15l13-7.5z"/>', PAUSE='<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>';
+  function fmt(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+  function setIcon(p){$("playIco").innerHTML=p?PAUSE:PLAY;$("play").setAttribute("aria-label",p?"Pause preview":"Play preview")}
+  function load(n,autoplay){
+    i=(n+tracks.length)%tracks.length; var t=tracks[i];
+    now.classList.add("swap");
+    setTimeout(function(){now.classList.remove("swap")},250);
+    $("cover").src=t.cover; $("cover").alt="Cover art for "+t.title;
+    $("title").textContent=t.title; $("genre").textContent=t.genre; $("full").href=t.url;
+    $("count").textContent=(i+1)+" / "+tracks.length;
+    for(var d=0;d<dots.length;d++) dots[d].className=d===i?"on":"";
+    $("note").hidden=true; $("fill").style.width="0"; $("cur").textContent="0:00"; $("dur").textContent=fmt(PREVIEW);
+    audio.src=t.src;
+    if(autoplay) play(); else {playing=false;setIcon(false)}
+  }
+  function play(){
+    var p=audio.play();
+    if(p&&p.then){p.then(function(){playing=true;setIcon(true)}).catch(function(){playing=false;setIcon(false);$("note").hidden=false})}
+  }
+  function pause(){audio.pause();playing=false;setIcon(false)}
+  $("play").addEventListener("click",function(){playing?pause():play()});
+  $("prev").addEventListener("click",function(){load(i-1,playing)});
+  $("next").addEventListener("click",function(){load(i+1,playing)});
+  audio.addEventListener("error",function(){if(audio.getAttribute("src")){$("note").hidden=false;playing=false;setIcon(false)}});
+  audio.addEventListener("timeupdate",function(){
+    var len=Math.min(PREVIEW,audio.duration||PREVIEW);
+    if(audio.currentTime>=len){audio.currentTime=0;load(i+1,true);return}
+    $("fill").style.width=(audio.currentTime/len*100)+"%";
+    $("cur").textContent=fmt(audio.currentTime);$("dur").textContent=fmt(len);
+    $("bar").setAttribute("aria-valuenow",Math.floor(audio.currentTime));
+  });
+  audio.addEventListener("ended",function(){load(i+1,true)});
+  $("bar").addEventListener("click",function(e){
+    var r=this.getBoundingClientRect(),len=Math.min(PREVIEW,audio.duration||PREVIEW);
+    if(audio.duration) audio.currentTime=(e.clientX-r.left)/r.width*len;
+  });
+  $("bar").addEventListener("keydown",function(e){
+    if(!audio.duration)return;
+    if(e.key==="ArrowRight")audio.currentTime=Math.min(audio.currentTime+5,PREVIEW);
+    if(e.key==="ArrowLeft")audio.currentTime=Math.max(audio.currentTime-5,0);
+  });
+  load(0,false);
+})();
+</script>
