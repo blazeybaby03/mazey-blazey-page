@@ -286,19 +286,19 @@ a:focus-visible,button:focus-visible,.bar:focus-visible{outline:2px solid var(--
   </section>
 
   <nav class="links" aria-label="Listen and follow">
-    <a class="btn" href="https://suno.com/@emb_studio" target="_blank" rel="noopener">
+    <a class="btn" href="https://suno.com/@emb_studio" data-track="Suno" target="_blank" rel="noopener">
       <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v10.6A4 4 0 1 0 14 17V8h5V3z"/></svg></span>
       <span class="label">Listen on Suno<small>All 8 songs, newest first</small></span><span class="arrow">↗</span>
     </a>
-    <a class="btn" href="https://soundcloud.com/emma-mazey-blazey" target="_blank" rel="noopener">
+    <a class="btn" href="https://soundcloud.com/emma-mazey-blazey" data-track="SoundCloud" target="_blank" rel="noopener">
       <span class="ico"><svg viewBox="0 0 36 24"><path d="M17 8a8 8 0 0 1 14 4 5 5 0 0 1 0 10H17Z"/><path d="M3 16h2v6H3zm4-3h2v9H7zm4-2h2v11h-2z"/></svg></span>
       <span class="label">SoundCloud<small>Stream and follow</small></span><span class="arrow">↗</span>
     </a>
-    <a class="btn" href="https://mazeyblazey.bandcamp.com" target="_blank" rel="noopener">
+    <a class="btn" href="https://mazeyblazey.bandcamp.com" data-track="Bandcamp" target="_blank" rel="noopener">
       <span class="ico"><svg viewBox="0 0 24 24"><path d="M8 6h14l-6 12H2z"/></svg></span>
       <span class="label">Bandcamp<small>Buy and download tracks</small></span><span class="arrow">↗</span>
     </a>
-    <a class="btn" href="https://x.com/emb_studio" target="_blank" rel="noopener">
+    <a class="btn" href="https://x.com/emb_studio" data-track="X" target="_blank" rel="noopener">
       <span class="ico"><svg viewBox="0 0 24 24"><path d="M2 2h5.5l5.4 7.2L19 2h3l-7.7 9 8 11h-5.5l-6-8-6.8 8H1l8.4-9.8L2 2Zm4 2 12 16h1.8L7.8 4Z"/></svg></span>
       <span class="label">X<small>@emb_studio</small></span><span class="arrow">↗</span>
     </a>
@@ -307,7 +307,7 @@ a:focus-visible,button:focus-visible,.bar:focus-visible{outline:2px solid var(--
   <section class="glass support" aria-labelledby="support-h">
     <h2 id="support-h">Support me</h2>
     <p>This is a pay-what-you-feel link. Donate as little or as much as you believe my work is worth. Every bit helps me keep making music.</p>
-    <a class="pay" href="https://www.paypal.com/ncp/payment/R628BXLCG8WG4" target="_blank" rel="noopener" aria-label="Support me on PayPal">
+    <a class="pay" href="https://www.paypal.com/ncp/payment/R628BXLCG8WG4" data-track="PayPal" target="_blank" rel="noopener" aria-label="Support me on PayPal">
       <img class="pp" src="img/paypal-grey-white.png" alt="PayPal" width="300" height="88">
     </a>
     <span class="fine">Opens PayPal in a new tab. You choose the amount.</span>
@@ -346,6 +346,10 @@ a:focus-visible,button:focus-visible,.bar:focus-visible{outline:2px solid var(--
     if(p&&p.then){p.then(function(){playing=true;setIcon(true)}).catch(function(){playing=false;setIcon(false);$("note").hidden=false})}
   }
   function pause(){audio.pause();playing=false;setIcon(false)}
+  // Visit counter (PostHog): counts song plays and "full song" clicks by song name
+  function track(name,props){try{if(window.posthog&&window.posthog.capture)window.posthog.capture(name,props)}catch(e){}}
+  $("full").addEventListener("click",function(){track("full_song_click",{song:tracks[i].title})});
+  $("play").addEventListener("click",function(){if(!playing)track("song_play",{song:tracks[i].title})});
   $("play").addEventListener("click",function(){playing?pause():play()});
   $("prev").addEventListener("click",function(){load(i-1,playing)});
   $("next").addEventListener("click",function(){load(i+1,playing)});
@@ -369,4 +373,21 @@ a:focus-visible,button:focus-visible,.bar:focus-visible{outline:2px solid var(--
   });
   load(0,false);
 })();
+</script>
+<!-- Visit counter: PostHog (free tier). No cookies: nothing is stored on the visitor's device. -->
+<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+posthog.init("phc_xLHBgkw2AoZAasc3LyqGoLrfGXDpWseTcUFjc2WM7hTP",{
+  api_host:"https://eu.i.posthog.com",
+  persistence:"memory",          // no cookies or local storage
+  autocapture:false,             // only count the things below
+  capture_pageview:true,
+  capture_pageleave:false,
+  disable_session_recording:true,
+  person_profiles:"identified_only"
+});
+// Count clicks on each link button (name comes from data-track)
+document.querySelectorAll("[data-track]").forEach(function(el){
+  el.addEventListener("click",function(){posthog.capture("link_click",{link:el.getAttribute("data-track")})});
+});
 </script>
