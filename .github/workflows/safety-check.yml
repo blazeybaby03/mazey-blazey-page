@@ -1,0 +1,25 @@
+name: Safety check
+
+# Runs on every draft (pull request), on every update to the live page,
+# and can be started by hand from the Actions tab.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check page files and links
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check pictures, song clips, sizes and links
+        run: python3 scripts/check_site.py
