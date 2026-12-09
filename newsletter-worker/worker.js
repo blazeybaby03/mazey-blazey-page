@@ -130,7 +130,7 @@ function welcomeEmail(unsubUrl) {
     "",
     "Thank you for joining the EMB Studio newsletter.",
     "",
-    "Once a month I'll send you what's new from the studio: new songs before anyone else hears them, the stories behind them, and the odd Deep Focus mix for when you need to get things done.",
+    "Whenever there's something new, you'll hear it here first: new songs before anyone else, the stories behind them, and the odd Deep Focus mix for when you need to get things done.",
     "",
     "While you wait for the first one, the latest songs are here: https://embstudioau.com",
     "",
@@ -147,7 +147,7 @@ function welcomeEmail(unsubUrl) {
 <tr><td style="padding:8px 28px">
 <p style="margin:0 0 14px">Hey, it's Mazey.</p>
 <p style="margin:0 0 14px">Thank you for joining the EMB Studio newsletter.</p>
-<p style="margin:0 0 14px">Once a month I'll send you what's new from the studio: new songs before anyone else hears them, the stories behind them, and the odd Deep Focus mix for when you need to get things done.</p>
+<p style="margin:0 0 14px">Whenever there's something new, you'll hear it here first: new songs before anyone else, the stories behind them, and the odd Deep Focus mix for when you need to get things done.</p>
 <p style="margin:0 0 22px">While you wait for the first one, the latest songs are here:</p>
 <p style="margin:0 0 26px"><a href="https://embstudioau.com/?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=welcome" style="display:inline-block;background:#D92332;color:#FFFFFF;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:12px">Listen now</a></p>
 <p style="margin:0">Talk soon,<br>Mazey Blazey<br><span style="color:#BDB7AE">EMB Studio</span></p>

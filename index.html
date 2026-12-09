@@ -324,15 +324,15 @@ a:focus-visible,button:focus-visible,.bar:focus-visible{outline:2px solid var(--
 
   <section class="glass newsletter" id="newsletter" aria-labelledby="nl-h">
     <h2 id="nl-h">Get new songs first</h2>
-    <p>Studio news, new releases and the stories behind them, straight to your inbox. Once a month, no spam.</p>
+    <p>I'll send you new music before it drops anywhere else, plus the stories behind each song.</p>
     <form class="nl-form" id="nl-form" novalidate>
       <label for="nl-email" class="nl-hp">Email address</label>
       <input type="email" id="nl-email" name="email" placeholder="Your email address" autocomplete="email" required aria-label="Your email address">
       <div class="nl-hp" aria-hidden="true"><label for="nl-website">Leave this empty</label><input type="text" id="nl-website" name="website" tabindex="-1" autocomplete="off"></div>
-      <button class="pay" type="submit" id="nl-btn">Join the newsletter</button>
+      <button class="pay" type="submit" id="nl-btn">Count me in</button>
     </form>
     <p class="nl-msg" id="nl-msg" role="status" aria-live="polite"></p>
-    <span class="fine">By joining you agree to get the EMB Studio newsletter. Unsubscribe any time with the link in every email.</span>
+    <span class="fine">By signing up, you're happy to get emails from me. You can leave any time with the link at the bottom of each one.</span>
   </section>
 
   <section class="glass support" aria-labelledby="support-h">
@@ -437,14 +437,14 @@ document.querySelectorAll("[data-track]").forEach(function(el){
       .then(function(r){return r.json().catch(function(){return {ok:false};}).then(function(d){d.status=r.status;return d;});})
       .then(function(d){
         if(d.ok){
-          say(d.already?"You're already on the list. Thank you!":"You're in! Check your inbox for a welcome email.","ok");
+          say(d.already?"You're already on the list. Thank you for being here!":"You're in! Check your inbox, I've sent you a hello.","ok");
           form.reset();
           try{posthog.capture("newsletter_signup",{already:!!d.already});}catch(_){}
         }else if(d.error==="bad_email"){say("Please check your email address.","err");}
         else{say("Sorry, that didn't work. Please try again in a minute.","err");}
       })
       .catch(function(){say("Sorry, that didn't work. Please try again in a minute.","err");})
-      .then(function(){btn.disabled=false;btn.textContent="Join the newsletter";});
+      .then(function(){btn.disabled=false;btn.textContent="Count me in";});
   });
 })();
 </script>
