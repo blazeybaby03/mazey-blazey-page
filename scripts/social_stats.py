@@ -16,7 +16,7 @@ import re
 import sys
 import urllib.request
 
-SUNO_HANDLE = "emb_studio"
+SUNO_HANDLE = "mazey_blazey"
 SOUNDCLOUD_USER = "emma-mazey-blazey"
 
 # PostHog project key: the same public key the link page uses. It can only send
