@@ -17,7 +17,7 @@ import sys
 import urllib.request
 
 SUNO_HANDLE = "mazey_blazey"
-SOUNDCLOUD_USER = "emma-mazey-blazey"
+SOUNDCLOUD_USER = "mazey_blazey"
 
 # PostHog project key: the same public key the link page uses. It can only send
 # events in, not read anything out.
