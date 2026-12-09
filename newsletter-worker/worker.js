@@ -61,10 +61,12 @@ export default {
 
     if (!added.ok) {
       const text = JSON.stringify(added.data || {}).toLowerCase();
-      if (added.status === 409 || text.includes("exist")) {
+      console.log("Resend contact error", added.status, text);
+      // Only a real "this person is already a contact" counts as already subscribed.
+      // Anything else (for example a wrong segment ID: "segment does not exist") is an error.
+      if (added.status === 409 || text.includes("already exist")) {
         return json({ ok: true, already: true }, 200, cors);
       }
-      console.log("Resend contact error", added.status, text);
       return json({ ok: false, error: "server" }, 502, cors);
     }
 
