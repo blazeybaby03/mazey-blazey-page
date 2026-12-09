@@ -248,6 +248,24 @@ a:focus-visible,button:focus-visible,.bar:focus-visible{outline:2px solid var(--
 /* Compact logo-only PayPal button */
 .pay{justify-self:center;min-height:44px;padding:0 26px;border-radius:14px}
 .pay .pp{height:20px}
+/* Newsletter sign-up card */
+.newsletter{padding:18px;display:grid;gap:12px;text-align:center;scroll-margin-top:16px}
+.newsletter h2{font-family:var(--headline);font-weight:900;font-size:1.3rem;text-transform:uppercase;margin:0;letter-spacing:.06em;padding:0 .1em .06em;filter:drop-shadow(0 0 12px rgba(244,118,90,.4))}
+.newsletter p{margin:0;color:var(--ink);opacity:.9;text-wrap:balance}
+.nl-form{display:grid;gap:10px}
+.nl-form input[type=email]{
+  width:100%;min-height:50px;padding:0 16px;border-radius:14px;font:inherit;font-size:1rem;color:var(--ink);
+  background:rgba(59,9,13,.45);border:1px solid var(--glass-line);box-shadow:inset 0 2px 6px rgba(0,0,0,.35);
+}
+.nl-form input[type=email]::placeholder{color:var(--ink-soft)}
+.nl-form input[type=email]:focus{outline:2px solid var(--shine);outline-offset:2px}
+.nl-form .pay{width:100%;border:0;cursor:pointer;font-family:var(--display);letter-spacing:.04em}
+.nl-form .pay[disabled]{opacity:.7;cursor:progress}
+.nl-hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.nl-msg{font-size:.95rem}
+.nl-msg:empty{display:none}
+.nl-msg.ok{color:#fff}
+.nl-msg.err{color:var(--shine)}
 </style>
 
 <main class="wrap">
@@ -303,6 +321,19 @@ a:focus-visible,button:focus-visible,.bar:focus-visible{outline:2px solid var(--
       <span class="label">X<small>@emb_studio</small></span><span class="arrow">↗</span>
     </a>
   </nav>
+
+  <section class="glass newsletter" id="newsletter" aria-labelledby="nl-h">
+    <h2 id="nl-h">Get new songs first</h2>
+    <p>I'll send you new music before it drops anywhere else, plus the stories behind each song.</p>
+    <form class="nl-form" id="nl-form" novalidate>
+      <label for="nl-email" class="nl-hp">Email address</label>
+      <input type="email" id="nl-email" name="email" placeholder="Your email address" autocomplete="email" required aria-label="Your email address">
+      <div class="nl-hp" aria-hidden="true"><label for="nl-website">Leave this empty</label><input type="text" id="nl-website" name="website" tabindex="-1" autocomplete="off"></div>
+      <button class="pay" type="submit" id="nl-btn">Count me in</button>
+    </form>
+    <p class="nl-msg" id="nl-msg" role="status" aria-live="polite"></p>
+    <span class="fine">By signing up, you're happy to get emails from me. You can leave any time with the link at the bottom of each one.</span>
+  </section>
 
   <section class="glass support" aria-labelledby="support-h">
     <h2 id="support-h">Support me</h2>
@@ -390,4 +421,30 @@ posthog.init("phc_xLHBgkw2AoZAasc3LyqGoLrfGXDpWseTcUFjc2WM7hTP",{
 document.querySelectorAll("[data-track]").forEach(function(el){
   el.addEventListener("click",function(){posthog.capture("link_click",{link:el.getAttribute("data-track")})});
 });
+// Newsletter sign-up: sends the email address to the EMB Studio helper, which adds it to Resend
+(function(){
+  var ENDPOINT="https://subscribe.embstudioau.com/";
+  var form=document.getElementById("nl-form"); if(!form) return;
+  var input=document.getElementById("nl-email"), btn=document.getElementById("nl-btn"), msg=document.getElementById("nl-msg");
+  function say(text,kind){msg.textContent=text;msg.className="nl-msg "+(kind||"");}
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    var email=input.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){say("Please check your email address.","err");input.focus();return;}
+    btn.disabled=true;btn.textContent="Joining...";say("");
+    fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({email:email,website:document.getElementById("nl-website").value})})
+      .then(function(r){return r.json().catch(function(){return {ok:false};}).then(function(d){d.status=r.status;return d;});})
+      .then(function(d){
+        if(d.ok){
+          say(d.already?"You're already on the list. Thank you for being here!":"You're in! Check your inbox, I've sent you a hello.","ok");
+          form.reset();
+          try{posthog.capture("newsletter_signup",{already:!!d.already});}catch(_){}
+        }else if(d.error==="bad_email"){say("Please check your email address.","err");}
+        else{say("Sorry, that didn't work. Please try again in a minute.","err");}
+      })
+      .catch(function(){say("Sorry, that didn't work. Please try again in a minute.","err");})
+      .then(function(){btn.disabled=false;btn.textContent="Count me in";});
+  });
+})();
 </script>
