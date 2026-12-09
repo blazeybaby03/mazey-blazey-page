@@ -134,7 +134,7 @@ function welcomeEmail(unsubUrl) {
     "",
     "Whenever there's something new, you'll hear it here first: new songs before anyone else, the stories behind them, and the odd Deep Focus mix for when you need to get things done.",
     "",
-    "While you wait for the first one, the latest songs are here: https://embstudioau.com",
+    "While you wait for the first one, listen to the latest songs on Suno: https://suno.com/@emb_studio",
     "",
     "Talk soon,",
     "Mazey Blazey",
@@ -151,7 +151,7 @@ function welcomeEmail(unsubUrl) {
 <p style="margin:0 0 14px">Thank you for joining the EMB Studio newsletter.</p>
 <p style="margin:0 0 14px">Whenever there's something new, you'll hear it here first: new songs before anyone else, the stories behind them, and the odd Deep Focus mix for when you need to get things done.</p>
 <p style="margin:0 0 22px">While you wait for the first one, the latest songs are here:</p>
-<p style="margin:0 0 26px"><a href="https://embstudioau.com/?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=welcome" style="display:inline-block;background:#D92332;color:#FFFFFF;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:12px">Listen now</a></p>
+<p style="margin:0 0 26px"><a href="https://suno.com/@emb_studio" style="display:inline-block;background:#D92332;color:#FFFFFF;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:12px">Listen now</a></p>
 <p style="margin:0">Talk soon,<br>Mazey Blazey<br><span style="color:#BDB7AE">EMB Studio</span></p>
 </td></tr>
 <tr><td style="padding:24px 28px 28px;font-size:12px;color:#BDB7AE">You're getting this because you signed up at embstudioau.com. <a href="${unsubUrl.replace(/&/g, "&amp;")}" style="color:#FFD6DA">Unsubscribe</a></td></tr>
