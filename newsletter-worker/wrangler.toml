@@ -1,0 +1,6 @@
+# Only needed if the helper is ever deployed from a computer with Wrangler.
+# The usual way is to paste worker.js into the Cloudflare dashboard (see README.md in this folder).
+name = "emb-newsletter"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+routes = [{ pattern = "subscribe.embstudioau.com", custom_domain = true }]
