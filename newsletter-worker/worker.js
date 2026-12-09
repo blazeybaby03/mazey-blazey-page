@@ -160,7 +160,11 @@ function welcomeEmail(unsubUrl) {
 async function resend(env, method, path, payload) {
   const res = await fetch(RESEND + path, {
     method,
-    headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
+    headers: {
+      Authorization: `Bearer ${env.RESEND_API_KEY}`,
+      "Content-Type": "application/json",
+      "User-Agent": "emb-newsletter/1.0", // Resend rejects requests without one
+    },
     body: payload ? JSON.stringify(payload) : undefined,
   });
   let data = null;
