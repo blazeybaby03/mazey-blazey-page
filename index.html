@@ -266,6 +266,16 @@ a:focus-visible,button:focus-visible,.bar:focus-visible{outline:2px solid var(--
 .nl-msg:empty{display:none}
 .nl-msg.ok{color:#fff}
 .nl-msg.err{color:var(--shine)}
+/* Latest release card: bigger art, glowing coral-pink badge so it stands apart from the Top 3 */
+.glass.latest{border-color:rgba(255,120,170,.6);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.45),inset 0 -14px 26px -18px rgba(244,118,90,.45),0 0 0 1px rgba(255,79,216,.25),0 0 34px rgba(255,46,126,.35),0 20px 44px rgba(0,0,0,.5)}
+.latest .badge{font-family:var(--headline);font-weight:700;font-size:.62rem;letter-spacing:.18em;padding:5px 11px;border-radius:999px;color:#fff;background:linear-gradient(90deg,#FF6B4A,#FF2E7E,#FF4FD8);box-shadow:0 0 16px rgba(255,46,126,.55)}
+.latest .eyebrow{align-items:center}
+.latest .art{position:relative}
+.latest .cover-lg{width:100%;height:auto;aspect-ratio:1;border-radius:16px;object-fit:cover;display:block;box-shadow:0 10px 26px rgba(20,0,3,.55),0 0 0 1px rgba(255,214,218,.25)}
+.latest .new{position:absolute;top:10px;right:10px;font-family:var(--headline);font-weight:900;font-size:.7rem;letter-spacing:.14em;color:#fff;padding:5px 9px;border-radius:8px;background:linear-gradient(90deg,#FF6B4A,#FF2E7E,#FF4FD8);box-shadow:0 4px 14px rgba(255,46,126,.5)}
+.latest .row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.latest .title{font-size:1.25rem}
+.latest .ctl.play{flex:none}
 </style>
 
 <main class="wrap">
@@ -281,26 +291,23 @@ a:focus-visible,button:focus-visible,.bar:focus-visible{outline:2px solid var(--
     </div>
   </header>
 
-  <section class="glass player" aria-label="Song previews">
-    <p class="eyebrow"><span>Preview</span><span id="count">1 / 3</span></p>
-    <div class="now" id="now">
-      <img class="cover" id="cover" src="img/red-light-green-heart.jpg" alt="" width="96" height="96">
+
+  <!-- LATEST RELEASE: swap this song (and the "latest" list in the script below) each time a new track comes out. -->
+  <section class="glass player latest" data-player="latest" aria-labelledby="latest-h">
+    <p class="eyebrow"><span class="badge" id="latest-h">Latest release</span><span>Out now</span></p>
+    <div class="art"><img class="cover-lg cover" src="img/still-got-a-pulse.jpg" alt="Cover art for Still Got a Pulse" width="720" height="720"><span class="new">NEW</span></div>
+    <div class="row">
       <div class="meta">
-        <p class="title" id="title">red light, green heart</p>
-        <p class="genre" id="genre">Soulful House</p>
-        <a class="full" id="full" href="https://suno.com/song/d89a4a70-96c7-46a8-82b7-41f2d4b1d2d9" target="_blank" rel="noopener">Hear the full song on Suno</a>
+        <p class="title">Still Got a Pulse</p>
+        <p class="genre">Dancefloor Drum &amp; Bass</p>
+        <a class="full" href="https://suno.com/s/pkdLmjttrCPbUmbq" target="_blank" rel="noopener">Hear the full song on Suno</a>
       </div>
+      <button class="ctl play" aria-label="Play preview"><svg viewBox="0 0 24 24" class="playIco"><path d="M7 4.5v15l13-7.5z"/></svg></button>
     </div>
-    <div class="bar" id="bar" role="slider" tabindex="0" aria-label="Preview position" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0"><span id="fill"></span></div>
-    <div class="times"><span id="cur">0:00</span><span id="dur">0:30</span></div>
-    <div class="controls">
-      <button class="ctl" id="prev" aria-label="Previous song"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
-      <button class="ctl play" id="play" aria-label="Play preview"><svg viewBox="0 0 24 24" id="playIco"><path d="M7 4.5v15l13-7.5z"/></svg></button>
-      <button class="ctl" id="next" aria-label="Next song"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
-    </div>
-    <div class="dots" id="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
-    <p class="note" id="note" hidden>This preview couldn't play. Tap "Hear the full song on Suno" to listen.</p>
-    <audio id="audio" preload="metadata"></audio>
+    <div class="bar" role="slider" tabindex="0" aria-label="Preview position" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0"><span class="fill"></span></div>
+    <div class="times"><span class="cur">0:00</span><span class="dur">0:30</span></div>
+    <p class="note" hidden>This preview couldn't play. Tap "Hear the full song on Suno" to listen.</p>
+    <audio preload="metadata"></audio>
   </section>
 
   <nav class="links" aria-label="Listen and follow">
@@ -334,6 +341,29 @@ a:focus-visible,button:focus-visible,.bar:focus-visible{outline:2px solid var(--
     </a>
   </nav>
 
+  <!-- TOP 3: the three songs with the most engagement across platforms, refreshed monthly from the stats. -->
+  <section class="glass player" data-player="top" aria-labelledby="top-h">
+    <p class="eyebrow"><span id="top-h">Top 3 this month</span><span class="count">1 / 3</span></p>
+    <div class="now">
+      <img class="cover" src="img/red-light-green-heart.jpg" alt="" width="96" height="96">
+      <div class="meta">
+        <p class="title">red light, green heart</p>
+        <p class="genre">Soulful House</p>
+        <a class="full" href="https://suno.com/song/d89a4a70-96c7-46a8-82b7-41f2d4b1d2d9" target="_blank" rel="noopener">Hear the full song on Suno</a>
+      </div>
+    </div>
+    <div class="bar" role="slider" tabindex="0" aria-label="Preview position" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0"><span class="fill"></span></div>
+    <div class="times"><span class="cur">0:00</span><span class="dur">0:30</span></div>
+    <div class="controls">
+      <button class="ctl prev" aria-label="Previous song"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+      <button class="ctl play" aria-label="Play preview"><svg viewBox="0 0 24 24" class="playIco"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+      <button class="ctl next" aria-label="Next song"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+    </div>
+    <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+    <p class="note" hidden>This preview couldn't play. Tap "Hear the full song on Suno" to listen.</p>
+    <audio preload="metadata"></audio>
+  </section>
+
   <section class="glass newsletter" id="newsletter" aria-labelledby="nl-h">
     <h2 id="nl-h">Get new songs first</h2>
     <p>I'll send you new music before it drops anywhere else, plus the stories behind each song.</p>
@@ -361,60 +391,73 @@ a:focus-visible,button:focus-visible,.bar:focus-visible{outline:2px solid var(--
 
 <script>
 (function(){
-  var tracks=[
-    {title:"red light, green heart",genre:"Soulful House",cover:"img/red-light-green-heart.jpg",src:"audio/red-light-green-heart.mp3",url:"https://suno.com/song/d89a4a70-96c7-46a8-82b7-41f2d4b1d2d9"},
-    {title:"No Clock, No Cage",genre:"Drill · Jungle · Rap",cover:"img/no-clock-no-cage.jpg",src:"audio/no-clock-no-cage.mp3",url:"https://suno.com/song/c261e473-cb79-40f7-8662-0f5b2fb97d67"},
-    {title:"A Little Sunshine",genre:"Tech House",cover:"img/a-little-sunshine.jpg",src:"audio/a-little-sunshine.mp3",url:"https://suno.com/song/4fa0e299-3531-4303-9127-4a0faf104d24"}
-  ];
-  var PREVIEW=30, i=0, playing=false;
-  var $=function(id){return document.getElementById(id)};
-  var audio=$("audio"), now=$("now"), dots=$("dots").children;
+  // LATEST: the newest release (one song). TOP: the 3 most-loved songs this month.
+  var lists={
+    latest:[
+      {title:"Still Got a Pulse",genre:"Dancefloor Drum & Bass",cover:"img/still-got-a-pulse.jpg",src:"audio/still-got-a-pulse.mp3",url:"https://suno.com/s/pkdLmjttrCPbUmbq"}
+    ],
+    top:[
+      {title:"red light, green heart",genre:"Soulful House",cover:"img/red-light-green-heart.jpg",src:"audio/red-light-green-heart.mp3",url:"https://suno.com/song/d89a4a70-96c7-46a8-82b7-41f2d4b1d2d9"},
+      {title:"No Clock, No Cage",genre:"Drill · Jungle · Rap",cover:"img/no-clock-no-cage.jpg",src:"audio/no-clock-no-cage.mp3",url:"https://suno.com/song/c261e473-cb79-40f7-8662-0f5b2fb97d67"},
+      {title:"A Little Sunshine",genre:"Tech House",cover:"img/a-little-sunshine.jpg",src:"audio/a-little-sunshine.mp3",url:"https://suno.com/song/4fa0e299-3531-4303-9127-4a0faf104d24"}
+    ]
+  };
+  var PREVIEW=30, players=[];
   var PLAY='<path d="M7 4.5v15l13-7.5z"/>', PAUSE='<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>';
   function fmt(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
-  function setIcon(p){$("playIco").innerHTML=p?PAUSE:PLAY;$("play").setAttribute("aria-label",p?"Pause preview":"Play preview")}
-  function load(n,autoplay){
-    i=(n+tracks.length)%tracks.length; var t=tracks[i];
-    now.classList.add("swap");
-    setTimeout(function(){now.classList.remove("swap")},250);
-    $("cover").src=t.cover; $("cover").alt="Cover art for "+t.title;
-    $("title").textContent=t.title; $("genre").textContent=t.genre; $("full").href=t.url;
-    $("count").textContent=(i+1)+" / "+tracks.length;
-    for(var d=0;d<dots.length;d++) dots[d].className=d===i?"on":"";
-    $("note").hidden=true; $("fill").style.width="0"; $("cur").textContent="0:00"; $("dur").textContent=fmt(PREVIEW);
-    audio.src=t.src;
-    if(autoplay) play(); else {playing=false;setIcon(false)}
-  }
-  function play(){
-    var p=audio.play();
-    if(p&&p.then){p.then(function(){playing=true;setIcon(true)}).catch(function(){playing=false;setIcon(false);$("note").hidden=false})}
-  }
-  function pause(){audio.pause();playing=false;setIcon(false)}
-  // Visit counter (PostHog): counts song plays and "full song" clicks by song name
+  // Visit counter (PostHog): counts song plays and "full song" clicks by song name and spot on the page
   function track(name,props){try{if(window.posthog&&window.posthog.capture)window.posthog.capture(name,props)}catch(e){}}
-  $("full").addEventListener("click",function(){track("full_song_click",{song:tracks[i].title})});
-  $("play").addEventListener("click",function(){if(!playing)track("song_play",{song:tracks[i].title})});
-  $("play").addEventListener("click",function(){playing?pause():play()});
-  $("prev").addEventListener("click",function(){load(i-1,playing)});
-  $("next").addEventListener("click",function(){load(i+1,playing)});
-  audio.addEventListener("error",function(){if(audio.getAttribute("src")){$("note").hidden=false;playing=false;setIcon(false)}});
-  audio.addEventListener("timeupdate",function(){
-    var len=Math.min(PREVIEW,audio.duration||PREVIEW);
-    if(audio.currentTime>=len){audio.currentTime=0;load(i+1,true);return}
-    $("fill").style.width=(audio.currentTime/len*100)+"%";
-    $("cur").textContent=fmt(audio.currentTime);$("dur").textContent=fmt(len);
-    $("bar").setAttribute("aria-valuenow",Math.floor(audio.currentTime));
-  });
-  audio.addEventListener("ended",function(){load(i+1,true)});
-  $("bar").addEventListener("click",function(e){
-    var r=this.getBoundingClientRect(),len=Math.min(PREVIEW,audio.duration||PREVIEW);
-    if(audio.duration) audio.currentTime=(e.clientX-r.left)/r.width*len;
-  });
-  $("bar").addEventListener("keydown",function(e){
-    if(!audio.duration)return;
-    if(e.key==="ArrowRight")audio.currentTime=Math.min(audio.currentTime+5,PREVIEW);
-    if(e.key==="ArrowLeft")audio.currentTime=Math.max(audio.currentTime-5,0);
-  });
-  load(0,false);
+  function makePlayer(root){
+    var spot=root.getAttribute("data-player"), tracks=lists[spot], i=0, playing=false;
+    var q=function(c){return root.querySelector("."+c)};
+    var audio=root.querySelector("audio"), dots=q("dots")?q("dots").children:[], art=q("now")||q("art");
+    var self={pause:pause};
+    function setIcon(p){q("playIco").innerHTML=p?PAUSE:PLAY;q("play").setAttribute("aria-label",p?"Pause preview":"Play preview")}
+    function load(n,autoplay){
+      i=(n+tracks.length)%tracks.length; var t=tracks[i];
+      if(tracks.length>1){art.classList.add("swap");setTimeout(function(){art.classList.remove("swap")},250)}
+      q("cover").src=t.cover; q("cover").alt="Cover art for "+t.title;
+      q("title").textContent=t.title; q("genre").textContent=t.genre; q("full").href=t.url;
+      if(q("count")) q("count").textContent=(i+1)+" / "+tracks.length;
+      for(var d=0;d<dots.length;d++) dots[d].className=d===i?"on":"";
+      q("note").hidden=true; q("fill").style.width="0"; q("cur").textContent="0:00"; q("dur").textContent=fmt(PREVIEW);
+      audio.src=t.src;
+      if(autoplay) play(); else {playing=false;setIcon(false)}
+    }
+    function play(){
+      players.forEach(function(p){if(p!==self)p.pause()});
+      var pr=audio.play();
+      if(pr&&pr.then){pr.then(function(){playing=true;setIcon(true)}).catch(function(){playing=false;setIcon(false);q("note").hidden=false})}
+    }
+    function pause(){audio.pause();playing=false;setIcon(false)}
+    function finished(){if(tracks.length>1)load(i+1,true);else{pause();audio.currentTime=0;q("fill").style.width="0";q("cur").textContent="0:00"}}
+    q("full").addEventListener("click",function(){track("full_song_click",{song:tracks[i].title,spot:spot})});
+    q("play").addEventListener("click",function(){if(!playing)track("song_play",{song:tracks[i].title,spot:spot})});
+    q("play").addEventListener("click",function(){playing?pause():play()});
+    if(q("prev")) q("prev").addEventListener("click",function(){load(i-1,playing)});
+    if(q("next")) q("next").addEventListener("click",function(){load(i+1,playing)});
+    audio.addEventListener("error",function(){if(audio.getAttribute("src")){q("note").hidden=false;playing=false;setIcon(false)}});
+    audio.addEventListener("timeupdate",function(){
+      var len=Math.min(PREVIEW,audio.duration||PREVIEW);
+      if(audio.currentTime>=len){audio.currentTime=0;finished();return}
+      q("fill").style.width=(audio.currentTime/len*100)+"%";
+      q("cur").textContent=fmt(audio.currentTime);q("dur").textContent=fmt(len);
+      q("bar").setAttribute("aria-valuenow",Math.floor(audio.currentTime));
+    });
+    audio.addEventListener("ended",finished);
+    q("bar").addEventListener("click",function(e){
+      var r=this.getBoundingClientRect(),len=Math.min(PREVIEW,audio.duration||PREVIEW);
+      if(audio.duration) audio.currentTime=(e.clientX-r.left)/r.width*len;
+    });
+    q("bar").addEventListener("keydown",function(e){
+      if(!audio.duration)return;
+      if(e.key==="ArrowRight")audio.currentTime=Math.min(audio.currentTime+5,PREVIEW);
+      if(e.key==="ArrowLeft")audio.currentTime=Math.max(audio.currentTime-5,0);
+    });
+    players.push(self);
+    load(0,false);
+  }
+  document.querySelectorAll("[data-player]").forEach(makePlayer);
 })();
 </script>
 <!-- Visit counter: PostHog (free tier). No cookies: nothing is stored on the visitor's device. -->
