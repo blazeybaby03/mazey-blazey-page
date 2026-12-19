@@ -60,23 +60,12 @@ main{isolation:isolate}
   padding-right:max(16px, env(safe-area-inset-right, 0px));
 }
 
-/* ---------- Hero: photo sits on a coral-pink halo inside a slowly turning chrome ring (echoes the record-badge logo) ---------- */
+/* ---------- Hero: photo sits on a soft coral-pink halo ---------- */
 .profile{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
 .hero{position:relative;width:calc(100% + 32px);margin:0 -16px;aspect-ratio:4/5}
 .hero .halo{
   position:absolute;left:46%;top:44%;width:115%;aspect-ratio:1;transform:translate(-50%,-50%);
   background:radial-gradient(closest-side,rgba(255,46,126,.30),rgba(217,35,50,.20) 45%,rgba(217,35,50,.06) 70%,transparent);
-}
-.hero .ring{
-  position:absolute;left:45%;top:43%;width:80%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
-  box-shadow:0 0 40px rgba(255,46,126,.18),inset 0 0 40px rgba(255,46,126,.12);
-}
-.hero .ring::before{
-  content:"";position:absolute;inset:0;border-radius:50%;padding:2px;
-  background:conic-gradient(from 0deg,var(--c1),var(--c4) 12%,var(--c2) 22%,var(--c5) 34%,var(--c3) 46%,var(--c1) 52%,var(--c4) 64%,var(--c2) 76%,var(--c5) 88%,var(--c1));
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
-  -webkit-mask-composite:xor;mask-composite:exclude;
-  animation:spin 40s linear infinite;
 }
 .hero img{
   position:absolute;left:0;top:10%;width:100%;height:auto;display:block;
@@ -88,7 +77,6 @@ main{isolation:isolate}
   filter:drop-shadow(0 0 24px rgba(255,46,126,.18));
 }
 .hero-text{margin-top:-96px;position:relative;display:flex;flex-direction:column;align-items:center;gap:10px}
-@keyframes spin{to{transform:rotate(360deg)}}
 
 /* Name in liquid chrome, with a slow light sweep */
 h1{
@@ -265,13 +253,13 @@ a:focus-visible,button:focus-visible,.bar:focus-visible{outline:2px solid var(--
 }
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important}
-  h1,.hero .ring::before{animation:none}
+  h1{animation:none}
 }
 </style>
 
 <main class="wrap">
   <header class="profile">
-    <div class="hero"><span class="halo" aria-hidden="true"></span><span class="ring" aria-hidden="true"></span><img src="img/mazey-hero-cutout.webp" alt="Mazey Blazey in a black cap and hoodie" width="800" height="1200" fetchpriority="high"></div>
+    <div class="hero"><span class="halo" aria-hidden="true"></span><img src="img/mazey-hero-cutout.webp" alt="Mazey Blazey in a black cap and hoodie" width="800" height="1200" fetchpriority="high"></div>
     <div class="hero-text">
     <h1>Mazey Blazey</h1>
     <p class="handle">EMB Studio</p>
