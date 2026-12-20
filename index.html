@@ -382,7 +382,7 @@ a:focus-visible,button:focus-visible,.bar:focus-visible{outline:2px solid var(--
     <p class="tip-thanks" role="status" aria-live="polite" hidden>Thank you, that means the world to me.</p>
   </section>
 
-  <footer id="page-end"><nav class="foot-links" aria-label="About this page"><a href="privacy.html" data-track="Privacy">Privacy</a></nav><span>© 2026 EMB Studio · Mazey Blazey</span></footer>
+  <footer id="page-end"><nav class="foot-links" aria-label="About this page"><a href="feedback.html" id="fb-link">Leave feedback</a><a href="privacy.html" data-track="Privacy">Privacy</a></nav><span>© 2026 EMB Studio · Mazey Blazey</span></footer>
 </main>
 
 <script>
@@ -484,7 +484,7 @@ posthog.init("phc_xLHBgkw2AoZAasc3LyqGoLrfGXDpWseTcUFjc2WM7hTP",{
 });
 // Small saved note on this device (no personal info): remembers what the visitor already did,
 // e.g. {"signed_up":true,"feedback":"closed"|"done","at":"2026-12-20"}. Used so returning fans aren't asked twice.
-var note=(function(){
+var note=window.mbNote=(function(){
   var KEY="mb_note";
   function get(){try{return JSON.parse(localStorage.getItem(KEY))||{};}catch(e){return {};}}
   function set(more){try{var n=get();for(var k in more)n[k]=more[k];n.at=new Date().toISOString().slice(0,10);localStorage.setItem(KEY,JSON.stringify(n));}catch(e){}}
@@ -512,6 +512,7 @@ var note=(function(){
   // PayPal can send people back to embstudioau.com/?tip=thanks after paying
   if(/[?&]tip=thanks\b/.test(location.search)){thank("paid");box.scrollIntoView({block:"center"});}
 })();
+document.getElementById("fb-link").addEventListener("click",function(){posthog.capture("feedback_link_click",{page:location.pathname})});
 // Count clicks on each link button (name comes from data-track)
 document.querySelectorAll("[data-track]").forEach(function(el){
   el.addEventListener("click",function(){posthog.capture("link_click",{link:el.getAttribute("data-track")})});
@@ -544,3 +545,4 @@ document.querySelectorAll("[data-track]").forEach(function(el){
   });
 })();
 </script>
+<script src="feedback.js" defer></script>
