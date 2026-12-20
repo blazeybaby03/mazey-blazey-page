@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0909">
+<title>EMB Studio Store</title>
+<meta name="description" content="Deep Focus mixes by EMB Studio: calm, steady electronic music to work, study, create and wind down to. Pay what you want.">
+<link rel="icon" type="image/png" sizes="64x64" href="img/icon-64.png">
+<link rel="apple-touch-icon" href="img/icon-512.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://embstudioau.com/store">
+<meta property="og:title" content="EMB Studio Store">
+<meta property="og:description" content="Deep Focus mixes to work, study, create and wind down to.">
+<meta property="og:image" content="https://embstudioau.com/img/undertow.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@500;600;700&display=swap">
+<style>
+/* Premium dark look (2026-12): near-black page, smoked-glass cards with thin liquid-chrome edges,
+   coral red kept for the main actions (play, Shop, sign up, PayPal), coral-pink glow from the logo. */
+:root{
+  --red-1:#D92332; --red-2:#B51D2A; --red-3:#8C1620; --red-4:#631017; --red-5:#3B090D;
+  --coral:#FF6B4A; --hot:#FF2E7E; --pink:#FF4FD8;           /* logo gradient */
+  --c1:#FFFFFF; --c2:#E9E5E1; --c3:#B9B3AE; --c4:#6B6663; --c5:#2B2928; /* warm silver chrome */
+  --bg:#0A0909;
+  --ink:#EEEAE3; --ink-soft:#A9A39C;
+  --card:rgba(255,255,255,.035);
+  --line:rgba(233,229,225,.14);
+  --chrome:linear-gradient(135deg,var(--c1) 0%,var(--c3) 16%,var(--c4) 30%,var(--c2) 46%,var(--c1) 52%,var(--c3) 64%,var(--c5) 78%,var(--c2) 92%,var(--c1) 100%);
+  --chrome-text:linear-gradient(100deg,var(--c2) 0%,var(--c1) 16%,var(--c3) 30%,#8E8884 40%,var(--c1) 52%,var(--c2) 66%,var(--c3) 78%,var(--c1) 90%,var(--c2) 100%);
+  --display:"Rajdhani",ui-sans-serif,system-ui,sans-serif;
+  --headline:"Orbitron","Rajdhani",ui-sans-serif,system-ui,sans-serif;
+  --body:"Rajdhani",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{
+  margin:0;min-height:100vh;color:var(--ink);font-family:var(--body);font-weight:500;font-size:17px;line-height:1.45;
+  -webkit-font-smoothing:antialiased;overflow-x:clip;
+  background:
+    radial-gradient(70% 520px at 50% 160px, rgba(217,35,50,.16), transparent 75%),
+    radial-gradient(90% 600px at 50% 100%, rgba(255,46,126,.06), transparent 70%),
+    var(--bg);
+}
+/* very fine film grain so the black feels rich instead of flat */
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+main{isolation:isolate}
+.wrap{
+  width:100%;max-width:440px;margin:0 auto;display:flex;flex-direction:column;gap:16px;
+  padding-block:0 40px;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* ---------- Hero: photo sits on a soft coral-pink halo ---------- */
+.profile{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.hero{position:relative;width:calc(100% + 32px);margin:0 -16px;aspect-ratio:4/5}
+.hero .halo{
+  position:absolute;left:46%;top:44%;width:115%;aspect-ratio:1;transform:translate(-50%,-50%);
+  background:radial-gradient(closest-side,rgba(255,46,126,.30),rgba(217,35,50,.20) 45%,rgba(217,35,50,.06) 70%,transparent);
+}
+.hero img{
+  position:absolute;left:0;top:10%;width:100%;height:auto;display:block;
+  /* soft fade on every side so the cut-out edges melt into the black */
+  -webkit-mask-image:linear-gradient(180deg,#000 44%,transparent 74%),linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%);
+  -webkit-mask-composite:source-in;
+          mask-image:linear-gradient(180deg,#000 44%,transparent 74%),linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%);
+          mask-composite:intersect;
+  filter:drop-shadow(0 0 24px rgba(255,46,126,.18));
+}
+.hero-text{margin-top:-96px;position:relative;display:flex;flex-direction:column;align-items:center;gap:10px}
+
+/* Name in liquid chrome, with a slow light sweep */
+h1{
+  font-family:var(--headline);font-weight:900;font-size:clamp(1.9rem,9vw,2.4rem);text-transform:uppercase;letter-spacing:.05em;line-height:1;
+  padding:0 .1em .06em;margin:6px 0 0;text-wrap:balance;
+  background:var(--chrome-text);background-size:220% 100%;background-position:0 0;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 0 rgba(0,0,0,.8)) drop-shadow(0 0 22px rgba(255,46,126,.22));
+  animation:sheen 10s ease-in-out infinite;
+}
+@keyframes sheen{0%,100%{background-position:0 0}50%{background-position:100% 0}}
+.handle{font-family:var(--display);font-weight:600;font-size:.76rem;letter-spacing:.34em;text-transform:uppercase;color:var(--c3);margin:0;display:flex;align-items:center;gap:10px}
+.handle::before,.handle::after{content:"";width:28px;height:1px;background:linear-gradient(90deg,transparent,var(--c3))}
+.handle::after{background:linear-gradient(90deg,var(--c3),transparent)}
+.bio{margin:2px 0 0;max-width:32ch;color:var(--ink);opacity:.9;text-wrap:balance}
+.tags{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:4px;padding:0;list-style:none}
+.tags li{
+  position:relative;font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:4px 12px;border-radius:999px;
+  color:var(--c2);background:rgba(255,255,255,.03);
+}
+/* thin chrome edge (shared by tags, cards, buttons) */
+.tags li::before,.glass::before,.btn::before,.ctl:not(.play)::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:1;
+  background:var(--chrome);opacity:.55;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+}
+
+/* ---------- Cards: smoked glass ---------- */
+.glass{
+  position:relative;border-radius:22px;
+  background:linear-gradient(170deg,rgba(255,255,255,.06),rgba(255,255,255,.015) 40%,rgba(255,255,255,.02));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 24px 50px rgba(0,0,0,.55);
+}
+.glass::before{opacity:.35}
+.glass > *{position:relative;z-index:2}
+
+/* Player */
+.player{padding:16px;display:grid;gap:14px}
+.eyebrow{font-family:var(--display);font-weight:600;font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-soft);margin:0;display:flex;justify-content:space-between;align-items:center}
+.now{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center}
+.cover{width:96px;height:96px;border-radius:14px;object-fit:cover;display:block;box-shadow:0 10px 24px rgba(0,0,0,.6),0 0 0 1px rgba(233,229,225,.18);transition:transform .35s ease}
+.now.swap .cover{transform:scale(.94)}
+.meta{min-width:0}
+.title{font-family:var(--headline);font-weight:700;font-size:1.02rem;line-height:1.2;margin:0;letter-spacing:.03em;color:var(--c1)}
+.genre{margin:4px 0 0;font-size:.82rem;color:var(--ink-soft)}
+.full{display:inline-block;margin-top:6px;font-size:.8rem;color:var(--c2);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(233,229,225,.35)}
+.full:hover{text-decoration-color:var(--hot)}
+.bar{height:4px;border-radius:999px;background:rgba(233,229,225,.12);overflow:hidden;cursor:pointer}
+.bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--coral),var(--hot),var(--pink));border-radius:inherit;box-shadow:0 0 10px rgba(255,46,126,.6)}
+.times{display:flex;justify-content:space-between;font-size:.72rem;color:var(--ink-soft);font-variant-numeric:tabular-nums;margin-top:-8px}
+.controls{display:flex;justify-content:center;align-items:center;gap:22px}
+.ctl{
+  position:relative;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;cursor:pointer;color:var(--c2);
+  background:rgba(255,255,255,.04);border:0;transition:background .2s, transform .15s;
+}
+.ctl:hover{background:rgba(255,255,255,.09)}
+.ctl:active{transform:scale(.94)}
+.ctl svg{width:18px;height:18px;fill:currentColor;position:relative;z-index:2}
+/* Play: coral red with a chrome ring around it */
+.ctl.play{
+  width:62px;height:62px;color:#fff;
+  background:radial-gradient(circle at 35% 28%,#F07A83 0%,#E23140 30%,#D92332 60%,#B51D2A 85%,#8C1620 100%);
+  box-shadow:0 0 0 2px #0A0909,0 0 0 3.5px var(--c3),inset 0 -3px 6px rgba(59,9,13,.5),inset 0 2px 3px rgba(255,255,255,.45),0 10px 26px rgba(217,35,50,.45);
+}
+.ctl.play svg{width:24px;height:24px}
+.dots{display:flex;justify-content:center;gap:6px}
+.dots i{width:6px;height:6px;border-radius:50%;background:rgba(233,229,225,.22);transition:width .25s,background .25s}
+.dots i.on{width:18px;border-radius:999px;background:var(--chrome)}
+.note{margin:0;font-size:.75rem;color:var(--ink-soft);text-align:center}
+
+/* ---------- Link buttons: dark glass with chrome edge and chrome icon tile ---------- */
+.links{display:grid;gap:10px}
+.btn{
+  position:relative;isolation:isolate;overflow:hidden;
+  display:flex;align-items:center;gap:14px;min-height:58px;padding:10px 16px 10px 12px;border-radius:16px;
+  color:var(--ink);text-decoration:none;font-family:var(--display);font-weight:600;font-size:1.02rem;letter-spacing:.02em;
+  background:linear-gradient(170deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 10px 24px rgba(0,0,0,.45);
+  transition:transform .15s, background .25s, box-shadow .25s;
+}
+.btn > *{position:relative;z-index:2}
+.btn::after{ /* light that slides across on hover */
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.10) 50%,transparent 65%);
+  transform:translateX(-110%);transition:transform .7s ease;
+}
+.btn:hover{background:linear-gradient(170deg,rgba(255,255,255,.10),rgba(255,255,255,.03))}
+.btn:hover::after{transform:translateX(110%)}
+.btn:hover::before{opacity:.9}
+.btn:active{transform:scale(.985)}
+.btn .ico{
+  width:36px;height:36px;border-radius:11px;display:grid;place-items:center;flex:none;
+  background:linear-gradient(145deg,#F4F1EE,#B9B3AE 45%,#6B6663 60%,#E9E5E1 100%);
+  box-shadow:inset 0 1px 0 #fff,inset 0 -1px 2px rgba(0,0,0,.35),0 3px 8px rgba(0,0,0,.5);
+}
+.btn .ico svg{width:18px;height:18px;fill:#1A1818}
+.btn .label{flex:1;min-width:0}
+.btn small{display:block;font-family:var(--body);font-weight:500;font-size:.76rem;color:var(--ink-soft);letter-spacing:0}
+.btn .arrow{color:var(--c3);transition:transform .2s,color .2s}
+.btn:hover .arrow{transform:translate(2px,-2px);color:var(--c1)}
+/* Shop is the money button, so it keeps the coral red */
+.btn.shop{
+  background:
+    radial-gradient(140% 90% at 20% -10%, rgba(255,255,255,.26), transparent 55%),
+    linear-gradient(160deg,#E23140,#D92332 55%,#B51D2A);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 12px 28px rgba(217,35,50,.35);
+}
+.btn.shop:hover{background:radial-gradient(140% 90% at 20% -10%, rgba(255,255,255,.34), transparent 55%),linear-gradient(160deg,#EA3A49,#DD2A38 55%,#BA2230)}
+.btn.shop small{color:rgba(255,240,240,.85)}
+.btn.shop .arrow{color:#fff}
+
+/* ---------- Support + newsletter ---------- */
+.support,.newsletter{padding:20px 18px;display:grid;gap:12px;text-align:center}
+.newsletter{scroll-margin-top:16px}
+.support h2,.newsletter h2{
+  font-family:var(--headline);font-weight:900;font-size:1.25rem;text-transform:uppercase;margin:0;letter-spacing:.06em;padding:0 .1em .06em;
+  background:var(--chrome-text);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.support p,.newsletter p{margin:0;color:var(--ink);opacity:.88;text-wrap:balance}
+.pay{
+  display:flex;justify-content:center;align-items:center;gap:10px;min-height:52px;border-radius:14px;text-decoration:none;
+  font-family:var(--display);font-weight:700;font-size:1.05rem;letter-spacing:.04em;color:#fff;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.28) 0%, rgba(255,255,255,.06) 48%, transparent 50%),
+    linear-gradient(180deg,#E23140 0%,#D92332 50%,#B51D2A 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 4px rgba(59,9,13,.4),0 10px 24px rgba(217,35,50,.35);
+  transition:transform .15s, filter .2s;
+}
+.pay:hover{filter:brightness(1.07)}
+.pay:active{transform:scale(.985)}
+.pay .pp{width:auto;height:20px;display:block}
+.support .pay{justify-self:center;min-height:44px;padding:0 26px}
+.tip-ask{display:grid;gap:12px;justify-items:center}
+.tip-ask[hidden]{display:none}
+.tip-btn .cup{width:20px;height:20px;fill:#fff;flex:none}
+.pp-line{display:inline-flex;align-items:center;gap:6px}
+.pp-line .pp{height:13px;width:auto;opacity:.8}
+.tip-thanks{font-family:var(--display);font-weight:700;font-size:1.1rem;color:#fff;margin:4px 0 0}
+.foot-links{display:flex;gap:18px}
+.foot-links a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+.foot-links a:hover{color:var(--ink);border-color:var(--c3)}
+.fine{font-size:.72rem;color:var(--ink-soft)}
+.nl-form{display:grid;gap:10px}
+.nl-form input[type=email]{
+  width:100%;min-height:50px;padding:0 16px;border-radius:14px;font:inherit;font-size:1rem;color:var(--ink);
+  background:rgba(0,0,0,.45);border:1px solid rgba(233,229,225,.18);box-shadow:inset 0 2px 6px rgba(0,0,0,.5);
+  transition:border-color .2s, box-shadow .2s;
+}
+.nl-form input[type=email]::placeholder{color:var(--ink-soft)}
+.nl-form input[type=email]:focus{outline:none;border-color:var(--c2);box-shadow:inset 0 2px 6px rgba(0,0,0,.5),0 0 0 3px rgba(233,229,225,.12)}
+.nl-form .pay{width:100%;border:0;cursor:pointer}
+.nl-form .pay[disabled]{opacity:.7;cursor:progress}
+.nl-hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.nl-msg{font-size:.95rem}
+.nl-msg:empty{display:none}
+.nl-msg.ok{color:#fff}
+.nl-msg.err{color:#FF9AA8}
+
+/* ---------- Latest release: the one card that glows coral-pink ---------- */
+.glass.latest{box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 0 0 1px rgba(255,46,126,.28),0 0 40px rgba(255,46,126,.16),0 24px 50px rgba(0,0,0,.55)}
+.latest .badge{font-family:var(--headline);font-weight:700;font-size:.62rem;letter-spacing:.18em;padding:5px 11px;border-radius:999px;color:#fff;background:linear-gradient(90deg,var(--coral),var(--hot),var(--pink));box-shadow:0 0 16px rgba(255,46,126,.45)}
+.latest .art{position:relative}
+.latest .cover-lg{width:100%;height:auto;aspect-ratio:1;border-radius:16px;object-fit:cover;display:block;box-shadow:0 14px 30px rgba(0,0,0,.6),0 0 0 1px rgba(233,229,225,.16)}
+.latest .new{position:absolute;top:10px;right:10px;font-family:var(--headline);font-weight:900;font-size:.7rem;letter-spacing:.14em;color:#fff;padding:5px 9px;border-radius:8px;background:linear-gradient(90deg,var(--coral),var(--hot),var(--pink));box-shadow:0 4px 14px rgba(255,46,126,.5)}
+.latest .row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.latest .title{font-size:1.25rem}
+.latest .ctl.play{flex:none}
+
+/* small chrome divider above the footer */
+footer{text-align:center;font-size:.72rem;color:var(--ink-soft);letter-spacing:.14em;text-transform:uppercase;margin-top:10px;display:grid;justify-items:center;gap:14px}
+footer::before{content:"";width:64px;height:1px;background:var(--chrome);opacity:.6}
+
+a:focus-visible,button:focus-visible,.bar:focus-visible{outline:2px solid var(--c2);outline-offset:3px}
+
+/* Bigger screens: a little more room, and the glow spreads wider */
+@media (min-width:600px){
+  .wrap{max-width:460px;padding-top:28px}
+  body{background:
+    radial-gradient(900px 600px at 50% 220px, rgba(217,35,50,.17), transparent 75%),
+    radial-gradient(1200px 700px at 50% 100%, rgba(255,46,126,.06), transparent 70%),
+    var(--bg)}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important}
+  h1{animation:none}
+}
+
+/* ---------- EMB Studio Store ---------- */
+.top-link{align-self:flex-start;margin-top:18px;font-family:var(--display);font-weight:600;font-size:.85rem;letter-spacing:.06em;color:var(--ink-soft);text-decoration:none}
+.top-link:hover{color:var(--ink)}
+.store-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;margin-top:4px}
+.store-head .logo{width:132px;height:132px;display:block;filter:drop-shadow(0 0 28px rgba(255,46,126,.30)) drop-shadow(0 12px 24px rgba(0,0,0,.6))}
+.store-head h1{font-size:clamp(1.5rem,7.4vw,2rem)}
+.chips-h{font-family:var(--display);font-weight:600;font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-soft);margin:0;text-align:center}
+.product{padding:16px;display:grid;gap:14px}
+.product .art{position:relative}
+.product .cover-lg{width:100%;height:auto;aspect-ratio:1;border-radius:16px;object-fit:cover;display:block;box-shadow:0 14px 30px rgba(0,0,0,.6),0 0 0 1px rgba(233,229,225,.16)}
+.product .gen-art{width:100%;aspect-ratio:1;border-radius:16px;display:grid;place-items:center;overflow:hidden;
+  background:radial-gradient(60% 60% at 50% 45%,rgba(255,79,216,.35),transparent 70%),radial-gradient(80% 70% at 30% 80%,rgba(255,107,74,.28),transparent 70%),linear-gradient(160deg,#1a1216,#0A0909);
+  box-shadow:0 14px 30px rgba(0,0,0,.6),0 0 0 1px rgba(233,229,225,.16)}
+.product .gen-art span{font-family:var(--headline);font-weight:900;font-size:clamp(1.4rem,8vw,2.1rem);letter-spacing:.14em;text-transform:uppercase;
+  background:var(--chrome-text);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.product .len{position:absolute;top:10px;left:10px;font-family:var(--headline);font-weight:700;font-size:.62rem;letter-spacing:.16em;padding:5px 10px;border-radius:999px;color:#fff;background:rgba(10,9,9,.72);box-shadow:0 0 0 1px rgba(233,229,225,.25)}
+.product .row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.product .title{font-size:1.2rem}
+.product .blurb{margin:6px 0 0;font-size:.95rem;color:var(--ink);opacity:.88}
+.product .price{margin:6px 0 0;font-size:.82rem;color:var(--ink-soft);letter-spacing:.04em}
+.product .ctl.play{flex:none}
+.product .no-preview{font-size:.78rem;color:var(--ink-soft);margin:0;text-align:center}
+.buy{width:100%}
+.after{margin:0;text-align:center;font-family:var(--display);font-weight:600;font-size:.95rem;color:var(--ink);opacity:0;transform:translateY(4px);transition:opacity .4s,transform .4s}
+.after.show{opacity:1;transform:none}
+.after[hidden]{display:none}
+.after a{color:#fff;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--hot)}
+.foot-links{display:flex;gap:18px}
+.foot-links a{color:var(--ink-soft);text-decoration:none}
+.foot-links a:hover{color:var(--ink)}
+</style>
+
+<main class="wrap">
+  <a class="top-link" href="./">&larr; Mazey Blazey</a>
+  <header class="store-head">
+    <img class="logo" src="img/emb-studio-logo.png" alt="EMB Studio logo" width="400" height="400">
+    <h1>EMB Studio Store</h1>
+    <p class="bio">Music to focus, create and wind down to. Every mix is pay what you want.</p>
+  </header>
+
+  <div class="products" id="products" style="display:grid;gap:16px"></div>
+
+  <p class="chips-h">Made for</p>
+  <ul class="tags" aria-label="Made for" style="margin-top:-8px">
+    <li>Work</li><li>Study</li><li>Creating</li><li>Winding down</li>
+  </ul>
+
+  <footer id="page-end"><nav class="foot-links" aria-label="About this page"><a href="privacy.html">Privacy</a></nav><span>© 2026 EMB Studio · Mazey Blazey</span></footer>
+</main>
+
+<script>
+// The products on this page. Add one line per Gumroad product (newest first).
+// art: cover image (leave "" to show the name on a gradient); preview: 30-second clip (leave "" until there is one).
+var PRODUCTS=[
+  {name:"Weightless",length:"90 min",blurb:"A soft start, then a steady beat you can leave running while you study, work or make something.",from:"A$4",art:"",preview:"",url:"https://embstudioau.gumroad.com/l/weightless"},
+  {name:"Undertow",length:"60 min",blurb:"An hour of deep, minimal tech house with a low, steady beat for when your mind is still everywhere.",from:"A$4",art:"img/undertow.jpg",preview:"audio/undertow.mp3",url:"https://embstudioau.gumroad.com/l/undertow"}
+];
+</script>
+<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+posthog.init("phc_xLHBgkw2AoZAasc3LyqGoLrfGXDpWseTcUFjc2WM7hTP",{
+  api_host:"https://eu.i.posthog.com",
+  persistence:"memory",          // no cookies
+  autocapture:false,
+  capture_pageview:true,
+  capture_pageleave:false,
+  disable_session_recording:false,
+  session_recording:{maskAllInputs:true},
+  person_profiles:"identified_only"
+});
+(function(){
+  var PREVIEW=30, PLAY='<path d="M7 4.5v15l13-7.5z"/>', PAUSE='<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>', players=[];
+  function track(n,p){try{posthog.capture(n,p)}catch(e){}}
+  function fmt(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e}
+  function link(p,where){var u=new URL(p.url);u.searchParams.set("utm_source","embstudioau");u.searchParams.set("utm_medium","store");u.searchParams.set("utm_content",where);return u.toString()}
+  var box=document.getElementById("products");
+  PRODUCTS.forEach(function(p){
+    var card=el("section","glass product"); card.setAttribute("aria-label",p.name);
+    var art=el("div","art");
+    if(p.art){var img=el("img","cover-lg");img.src=p.art;img.alt="Cover art for "+p.name;img.width=800;img.height=800;img.loading="lazy";art.appendChild(img)}
+    else{var g=el("div","gen-art");g.appendChild(el("span","",p.name));art.appendChild(g)}
+    art.appendChild(el("span","len",p.length));
+    card.appendChild(art);
+    var row=el("div","row"), meta=el("div","meta");
+    meta.appendChild(el("p","title",p.name));
+    meta.appendChild(el("p","blurb",p.blurb));
+    meta.appendChild(el("p","price","From "+p.from+", pay what you want"));
+    row.appendChild(meta); card.appendChild(row);
+    var after=null;
+    if(p.preview){
+      var btn=el("button","ctl play");btn.setAttribute("aria-label","Play preview of "+p.name);
+      btn.innerHTML='<svg viewBox="0 0 24 24">'+PLAY+'</svg>'; row.appendChild(btn);
+      var bar=el("div","bar"),fill=el("span","fill");bar.appendChild(fill);
+      var times=el("div","times"),cur=el("span","","0:00"),dur=el("span","","0:30");times.appendChild(cur);times.appendChild(dur);
+      card.appendChild(bar);card.appendChild(times);
+      var audio=new Audio();audio.preload="none";audio.src=p.preview;
+      var playing=false, self={pause:pause}; players.push(self);
+      function setIcon(on){btn.innerHTML='<svg viewBox="0 0 24 24">'+(on?PAUSE:PLAY)+'</svg>';btn.setAttribute("aria-label",(on?"Pause":"Play")+" preview of "+p.name)}
+      function pause(){audio.pause();playing=false;setIcon(false)}
+      function done(){pause();audio.currentTime=0;fill.style.width="0";cur.textContent="0:00";after.hidden=false;requestAnimationFrame(function(){after.classList.add("show")});track("preview_end_shown",{song:p.name,spot:"store"})}
+      btn.addEventListener("click",function(){
+        if(playing){pause();return}
+        players.forEach(function(o){if(o!==self)o.pause()});
+        track("song_play",{song:p.name,spot:"store"});
+        var pr=audio.play();if(pr&&pr.then)pr.then(function(){playing=true;setIcon(true)}).catch(function(){playing=false;setIcon(false)});
+      });
+      audio.addEventListener("timeupdate",function(){
+        var len=Math.min(PREVIEW,audio.duration||PREVIEW);
+        if(audio.currentTime>=len){done();return}
+        fill.style.width=(audio.currentTime/len*100)+"%";cur.textContent=fmt(audio.currentTime);dur.textContent=fmt(len);
+      });
+      audio.addEventListener("ended",done);
+      after=el("p","after");after.hidden=true;
+      after.appendChild(document.createTextNode("Liked it? "));
+      var a=el("a","","Get the full track");a.href=link(p,"after_preview");a.target="_blank";a.rel="noopener";
+      a.addEventListener("click",function(){track("preview_end_click",{song:p.name,to:"gumroad",spot:"store"});track("shop_click",{product:p.name,where:"after_preview"})});
+      after.appendChild(a); card.appendChild(after);
+    } else {
+      card.appendChild(el("p","no-preview","Preview coming soon"));
+    }
+    var buy=el("a","pay buy","Get it on Gumroad");buy.href=link(p,"button");buy.target="_blank";buy.rel="noopener";
+    buy.addEventListener("click",function(){track("shop_click",{product:p.name,where:"button"})});
+    card.appendChild(buy);
+    box.appendChild(card);
+  });
+  var end=document.getElementById("page-end");
+  if(end&&"IntersectionObserver" in window){var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){io.disconnect();track("page_bottom_reached",{page:location.pathname})}});io.observe(end)}
+  document.querySelector(".top-link").addEventListener("click",function(){track("link_click",{link:"Back to Mazey Blazey"})});
+})();
+</script>

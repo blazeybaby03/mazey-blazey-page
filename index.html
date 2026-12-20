@@ -147,6 +147,10 @@ h1{
 .dots i{width:6px;height:6px;border-radius:50%;background:rgba(233,229,225,.22);transition:width .25s,background .25s}
 .dots i.on{width:18px;border-radius:999px;background:var(--chrome)}
 .note{margin:0;font-size:.75rem;color:var(--ink-soft);text-align:center}
+.after{margin:0;text-align:center;font-family:var(--display);font-weight:600;font-size:.95rem;color:var(--ink);opacity:0;transform:translateY(4px);transition:opacity .4s,transform .4s}
+.after.show{opacity:1;transform:none}
+.after[hidden]{display:none}
+.after a{color:#fff;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--hot)}
 
 /* ---------- Link buttons: dark glass with chrome edge and chrome icon tile ---------- */
 .links{display:grid;gap:10px}
@@ -307,9 +311,9 @@ a:focus-visible,button:focus-visible,.bar:focus-visible{outline:2px solid var(--
       <span class="ico"><svg viewBox="0 0 36 24"><path d="M17 8a8 8 0 0 1 14 4 5 5 0 0 1 0 10H17Z"/><path d="M3 16h2v6H3zm4-3h2v9H7zm4-2h2v11h-2z"/></svg></span>
       <span class="label">SoundCloud<small>Stream and follow</small></span><span class="arrow">↗</span>
     </a>
-    <a class="btn shop" href="https://gum.co/u/juycswzp" data-track="Gumroad" target="_blank" rel="noopener">
+    <a class="btn shop" href="store.html" data-track="Shop">
       <span class="ico"><svg viewBox="0 0 24 24"><path d="M6 7V6a6 6 0 0 1 12 0v1h3l-1.5 15h-15L3 7Zm2 0h8V6a4 4 0 0 0-8 0Z"/></svg></span>
-      <span class="label">Shop<small>Buy tracks and Deep Focus mixes</small></span><span class="arrow">↗</span>
+      <span class="label">Shop<small>EMB Studio Store: Deep Focus mixes</small></span><span class="arrow">→</span>
     </a>
     <a class="btn" href="https://x.com/mazey_blazey" data-track="X" target="_blank" rel="noopener">
       <span class="ico"><svg viewBox="0 0 24 24"><path d="M2 2h5.5l5.4 7.2L19 2h3l-7.7 9 8 11h-5.5l-6-8-6.8 8H1l8.4-9.8L2 2Zm4 2 12 16h1.8L7.8 4Z"/></svg></span>
@@ -422,7 +426,19 @@ a:focus-visible,button:focus-visible,.bar:focus-visible{outline:2px solid var(--
       if(pr&&pr.then){pr.then(function(){playing=true;setIcon(true)}).catch(function(){playing=false;setIcon(false);q("note").hidden=false})}
     }
     function pause(){audio.pause();playing=false;setIcon(false)}
-    function finished(){if(tracks.length>1)load(i+1,true);else{pause();audio.currentTime=0;q("fill").style.width="0";q("cur").textContent="0:00"}}
+    // After a preview ends: "Liked it? Hear the full song · Get new songs first"
+    var after=document.createElement("p"); after.className="after"; after.hidden=true; root.appendChild(after);
+    function showAfter(t){
+      after.textContent="Liked it? ";
+      var a=document.createElement("a"); a.href=t.url; a.target="_blank"; a.rel="noopener"; a.textContent="Hear the full song";
+      a.addEventListener("click",function(){track("preview_end_click",{song:t.title,to:"suno",spot:spot})});
+      var b=document.createElement("a"); b.href="#newsletter"; b.textContent="Get new songs first";
+      b.addEventListener("click",function(){track("preview_end_click",{song:t.title,to:"signup",spot:spot})});
+      after.appendChild(a); after.appendChild(document.createTextNode(" · ")); after.appendChild(b);
+      after.hidden=false; requestAnimationFrame(function(){after.classList.add("show")});
+      track("preview_end_shown",{song:t.title,spot:spot});
+    }
+    function finished(){showAfter(tracks[i]);if(tracks.length>1)load(i+1,true);else{pause();audio.currentTime=0;q("fill").style.width="0";q("cur").textContent="0:00"}}
     q("full").addEventListener("click",function(){track("full_song_click",{song:tracks[i].title,spot:spot})});
     q("play").addEventListener("click",function(){if(!playing)track("song_play",{song:tracks[i].title,spot:spot})});
     q("play").addEventListener("click",function(){playing?pause():play()});
