@@ -57,9 +57,70 @@
   padding:12px 16px;border-radius:14px;text-align:center;font-size:.92rem;color:var(--ink,#EEEAE3);
   background:rgba(16,14,14,.94);box-shadow:0 0 0 1px rgba(233,229,225,.16),0 14px 30px rgba(0,0,0,.6);transition:opacity .5s}
 .fb-later a{color:#fff}
+.fb-gift{display:grid;gap:10px;padding-top:12px;border-top:1px solid rgba(233,229,225,.12)}
+.fb-gift p{margin:0}
+.fb-gift .fb-giftq{font-family:var(--display,system-ui);font-weight:700;font-size:1.05rem;color:#fff}
+.fb-gift input[type=email]{width:100%;min-height:48px;padding:0 14px;border-radius:14px;font:inherit;font-size:1rem;color:var(--ink,#EEEAE3);background:rgba(0,0,0,.45);border:1px solid rgba(233,229,225,.18)}
+.fb-gift input[type=email]:focus{outline:none;border-color:var(--c2,#E9E5E1)}
+.fb-gift .pay{border:0;cursor:pointer;width:100%}
+.fb-gift .pay[disabled]{opacity:.7;cursor:progress}
+.fb-gift .fb-fine{font-size:.72rem;color:var(--ink-soft,#A9A39C)}
+.fb-gift .fb-msg{font-size:.95rem;color:#fff}
+.fb-gift .fb-msg.err{color:#FF9AA8}
 @media (prefers-reduced-motion:reduce){.fb-pop{transition:none}}
 `;
   var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
+
+
+  // ---------- Secret gift: feedback + sign-up ----------
+  var GIFT_ENDPOINT="https://subscribe.embstudioau.com/gift";
+  var EMAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  // Asks the sign-up helper to unlock the gift for this address. It only ever arrives by email.
+  function unlockGift(email,order){
+    return fetch(GIFT_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:email,website:""})})
+      .then(function(r){return r.json().catch(function(){return {ok:false}})})
+      .then(function(d){
+        if(d&&d.ok){
+          note.set({signed_up:true,gift:"unlocked"});
+          if(d.joined) cap("newsletter_signup",{already:false,where:"gift_step"});
+          cap("gift_unlocked",{order:order,result:d.gift||"sent"});
+        }
+        return d||{ok:false};
+      })
+      .catch(function(){return {ok:false}});
+  }
+  window.mbUnlockGift=unlockGift;
+  function giftStep(slot){
+    var box=el("div","fb-gift"); slot.appendChild(box);
+    var msg=el("p","fb-msg"); msg.setAttribute("role","status");
+    function done(d){
+      box.textContent="";
+      if(d.ok){
+        box.appendChild(el("p","fb-giftq",d.gift==="already"?"You've already unlocked your gift.":"Your surprise gift is on its way!"));
+        box.appendChild(el("p","",d.gift==="already"?"Check your inbox for the email from me.":"Check your inbox in a minute or two. It's from Mazey Blazey."));
+      }else{
+        box.appendChild(el("p","fb-msg err","Sorry, that didn't work. Please try again in a minute."));
+      }
+    }
+    if(window.mbEmailThisVisit){ // signed up earlier in this visit
+      box.appendChild(el("p","fb-msg","Unlocking your surprise gift..."));
+      unlockGift(window.mbEmailThisVisit,"signup_first").then(done);
+      return;
+    }
+    box.appendChild(el("p","fb-giftq","One more step unlocks a surprise gift from me."));
+    box.appendChild(el("p","","Join my list and it's yours."));
+    var f=el("form");f.noValidate=true;f.style.cssText="display:grid;gap:10px";
+    var inp=el("input");inp.type="email";inp.placeholder="Your email address";inp.autocomplete="email";inp.setAttribute("aria-label","Your email address");
+    var b=el("button","pay","Unlock my gift");b.type="submit";
+    f.appendChild(inp);f.appendChild(b);box.appendChild(f);box.appendChild(msg);
+    box.appendChild(el("p","fb-fine","By joining, you're happy to get emails from me. You can leave any time with the link at the bottom of each one."));
+    f.addEventListener("submit",function(e){
+      e.preventDefault(); var em=inp.value.trim();
+      if(!EMAIL_RE.test(em)){msg.className="fb-msg err";msg.textContent="Please check your email address.";inp.focus();return}
+      b.disabled=true;b.textContent="Unlocking...";msg.textContent="";
+      unlockGift(em,"feedback_first").then(function(d){if(d.ok)done(d);else{b.disabled=false;b.textContent="Unlock my gift";msg.className="fb-msg err";msg.textContent=d.error==="bad_email"?"Please check your email address.":"Sorry, that didn't work. Please try again in a minute."}});
+    });
+  }
 
   function build(mode,host){
     var answers={}, sub=uuid(), step=0, sentAny=false, finished=false;
@@ -136,7 +197,7 @@
       }else{
         card.appendChild(el("p","fb-q","Thank you, this really helps me."));
         card.appendChild(el("p","fb-thanks","I read every answer."));
-        var slot=el("div","fb-after");card.appendChild(slot);   // the gift step goes here later
+        var slot=el("div","fb-after");card.appendChild(slot); giftStep(slot);
         if(mode==="popup"){var d=el("button","fb-skip","Close");d.type="button";d.addEventListener("click",close);card.appendChild(d)}
       }
     }
@@ -148,6 +209,10 @@
     return wrap;
   }
 
+  // Lets the sign-up box open the questions straight away ("Share quick feedback")
+  var openPop=null;
+  window.mbOpenFeedback=function(){ if(openPop&&document.body.contains(openPop)) return; openPop=build("popup",document.body); };
+
   var inline=document.getElementById("feedback-inline");
   if(inline){ build("inline",inline); return; }
 
@@ -156,7 +221,7 @@
   if(!end||!("IntersectionObserver" in window)) return;
   var n=note.get(); if(n.feedback==="closed"||n.feedback==="done") return;
   var io=new IntersectionObserver(function(es){
-    if(es.some(function(e){return e.isIntersecting})){io.disconnect();setTimeout(function(){build("popup",document.body)},800)}
+    if(es.some(function(e){return e.isIntersecting})){io.disconnect();setTimeout(function(){var m=note.get();if(m.feedback!=="closed"&&m.feedback!=="done")window.mbOpenFeedback()},800)}
   });
   io.observe(end);
 })();
