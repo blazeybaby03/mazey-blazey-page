@@ -210,6 +210,15 @@ h1{
 .pay:active{transform:scale(.985)}
 .pay .pp{width:auto;height:20px;display:block}
 .support .pay{justify-self:center;min-height:44px;padding:0 26px}
+.tip-ask{display:grid;gap:12px;justify-items:center}
+.tip-ask[hidden]{display:none}
+.tip-btn .cup{width:20px;height:20px;fill:#fff;flex:none}
+.pp-line{display:inline-flex;align-items:center;gap:6px}
+.pp-line .pp{height:13px;width:auto;opacity:.8}
+.tip-thanks{font-family:var(--display);font-weight:700;font-size:1.1rem;color:#fff;margin:4px 0 0}
+.foot-links{display:flex;gap:18px}
+.foot-links a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+.foot-links a:hover{color:var(--ink);border-color:var(--c3)}
 .fine{font-size:.72rem;color:var(--ink-soft)}
 .nl-form{display:grid;gap:10px}
 .nl-form input[type=email]{
@@ -356,16 +365,20 @@ a:focus-visible,button:focus-visible,.bar:focus-visible{outline:2px solid var(--
     <span class="fine">By signing up, you're happy to get emails from me. You can leave any time with the link at the bottom of each one.</span>
   </section>
 
-  <section class="glass support" aria-labelledby="support-h">
-    <h2 id="support-h">Support me</h2>
-    <p>This is a pay-what-you-feel link. Donate as little or as much as you believe my work is worth. Every bit helps me keep making music.</p>
-    <a class="pay" href="https://www.paypal.com/ncp/payment/R628BXLCG8WG4" data-track="PayPal" target="_blank" rel="noopener" aria-label="Support me on PayPal">
-      <img class="pp" src="img/paypal-grey-white.png" alt="PayPal" width="300" height="88">
-    </a>
-    <span class="fine">Opens PayPal in a new tab. You choose the amount.</span>
+  <section class="glass support" id="tip" aria-labelledby="support-h">
+    <h2 id="support-h">Buy me a coffee</h2>
+    <div class="tip-ask">
+      <p>If my music made your day a little better, you can shout me a coffee. Every tip goes straight back into making new songs.</p>
+      <a class="pay tip-btn" href="https://www.paypal.com/ncp/payment/R628BXLCG8WG4" data-track="PayPal" target="_blank" rel="noopener">
+        <svg class="cup" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8zm12 1h1.5a2.5 2.5 0 0 1 0 5H16v-1.6h1.5a.9.9 0 0 0 0-1.8H16V9zM3 20h14v1.5H3V20zM7.2 2.5c.9.9.9 2 0 3l-1-.9c.4-.5.4-.8 0-1.2l1-.9zm3.5 0c.9.9.9 2 0 3l-1-.9c.4-.5.4-.8 0-1.2l1-.9zm3.5 0c.9.9.9 2 0 3l-1-.9c.4-.5.4-.8 0-1.2l1-.9z"/></svg>
+        Buy me a coffee
+      </a>
+      <span class="fine pp-line">Paid safely with <img class="pp" src="img/paypal-grey-white.png" alt="PayPal" width="300" height="88"> · you choose the amount</span>
+    </div>
+    <p class="tip-thanks" role="status" aria-live="polite" hidden>Thank you, that means the world to me.</p>
   </section>
 
-  <footer>© 2026 EMB Studio · Mazey Blazey</footer>
+  <footer id="page-end"><nav class="foot-links" aria-label="About this page"><a href="privacy.html" data-track="Privacy">Privacy</a></nav><span>© 2026 EMB Studio · Mazey Blazey</span></footer>
 </main>
 
 <script>
@@ -439,7 +452,8 @@ a:focus-visible,button:focus-visible,.bar:focus-visible{outline:2px solid var(--
   document.querySelectorAll("[data-player]").forEach(makePlayer);
 })();
 </script>
-<!-- Visit counter + visit replays: PostHog (free tier). No cookies: nothing is stored on the visitor's device. -->
+<!-- Visit counter + visit replays: PostHog (free tier). PostHog uses no cookies. The page itself keeps one small note
+     on the visitor's device (see "note" below): no name, no email, only what they have already done here. -->
 <script>
 !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
 posthog.init("phc_xLHBgkw2AoZAasc3LyqGoLrfGXDpWseTcUFjc2WM7hTP",{
@@ -452,6 +466,36 @@ posthog.init("phc_xLHBgkw2AoZAasc3LyqGoLrfGXDpWseTcUFjc2WM7hTP",{
   session_recording:{maskAllInputs:true}, // typed text (like the email box) is always hidden
   person_profiles:"identified_only"
 });
+// Small saved note on this device (no personal info): remembers what the visitor already did,
+// e.g. {"signed_up":true,"feedback":"closed"|"done","at":"2026-12-20"}. Used so returning fans aren't asked twice.
+var note=(function(){
+  var KEY="mb_note";
+  function get(){try{return JSON.parse(localStorage.getItem(KEY))||{};}catch(e){return {};}}
+  function set(more){try{var n=get();for(var k in more)n[k]=more[k];n.at=new Date().toISOString().slice(0,10);localStorage.setItem(KEY,JSON.stringify(n));}catch(e){}}
+  return {get:get,set:set};
+})();
+// Reached the bottom of the page (counted once per visit)
+(function(){
+  var end=document.getElementById("page-end"); if(!end||!("IntersectionObserver" in window)) return;
+  var io=new IntersectionObserver(function(es){
+    if(es.some(function(e){return e.isIntersecting;})){io.disconnect();posthog.capture("page_bottom_reached",{page:location.pathname});}
+  });
+  io.observe(end);
+})();
+// Buy me a coffee: count the tap, then say thank you when they come back from PayPal
+(function(){
+  var box=document.getElementById("tip"); if(!box) return;
+  var btn=box.querySelector(".tip-btn"), ask=box.querySelector(".tip-ask"), thanks=box.querySelector(".tip-thanks"), away=false, shown=false;
+  function thank(how){
+    if(shown) return; shown=true;
+    ask.hidden=true; thanks.hidden=false;
+    posthog.capture("tip_thanks",{how:how});
+  }
+  btn.addEventListener("click",function(){posthog.capture("tip_click");away=true;});
+  document.addEventListener("visibilitychange",function(){if(away&&document.visibilityState==="visible")thank("came_back");});
+  // PayPal can send people back to embstudioau.com/?tip=thanks after paying
+  if(/[?&]tip=thanks\b/.test(location.search)){thank("paid");box.scrollIntoView({block:"center"});}
+})();
 // Count clicks on each link button (name comes from data-track)
 document.querySelectorAll("[data-track]").forEach(function(el){
   el.addEventListener("click",function(){posthog.capture("link_click",{link:el.getAttribute("data-track")})});
@@ -474,7 +518,8 @@ document.querySelectorAll("[data-track]").forEach(function(el){
         if(d.ok){
           say(d.already?"You're already on the list. Thank you for being here!":"You're in! Check your inbox, I've sent you a hello.","ok");
           form.reset();
-          try{posthog.capture("newsletter_signup",{already:!!d.already});}catch(_){}
+          try{posthog.capture("newsletter_signup",{already:!!d.already,where:"main_box"});}catch(_){}
+          note.set({signed_up:true});
         }else if(d.error==="bad_email"){say("Please check your email address.","err");}
         else{say("Sorry, that didn't work. Please try again in a minute.","err");}
       })
