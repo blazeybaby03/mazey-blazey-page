@@ -101,39 +101,48 @@
   window.mbUnlockGift=unlockGift;
   function giftStep(slot,started){
     var box=el("div","fb-gift"); slot.appendChild(box);
-    var msg=el("p","fb-msg"); msg.setAttribute("role","status");
-    function done(d){
+    function success(d){
       box.textContent="";
-      if(d.ok){
-        box.appendChild(el("p","fb-giftq",d.gift==="already"?"You've already unlocked your gift.":"Your surprise gift is on its way!"));
-        box.appendChild(el("p","",d.gift==="already"?"Check your inbox for the email from me.":"Check your inbox in a minute or two. It's from Mazey Blazey."));
-      }else{
-        box.appendChild(el("p","fb-msg err","Sorry, that didn't work. Please try again in a minute."));
+      box.appendChild(el("p","fb-giftq",d.gift==="already"?"You've already unlocked your gift.":"Your surprise gift is on its way!"));
+      box.appendChild(el("p","",d.gift==="already"?"Check your inbox for the email from me.":"Check your inbox in a minute or two. It's from Mazey Blazey."));
+    }
+    // The email form, used first time round and again if an unlock didn't go through
+    function form(prefill,errText){
+      box.textContent="";
+      var msg=el("p","fb-msg"); msg.setAttribute("role","status");
+      if(errText){msg.className="fb-msg err";msg.textContent=errText}
+      else{
+        box.appendChild(el("p","fb-giftq","One more step unlocks a surprise gift from me."));
+        box.appendChild(el("p","","Join my list and it's yours."));
       }
+      var f=el("form");f.noValidate=true;f.style.cssText="display:grid;gap:10px";
+      var inp=el("input");inp.type="email";inp.placeholder="Your email address";inp.autocomplete="email";inp.setAttribute("aria-label","Your email address");inp.value=prefill||"";
+      var b=el("button","pay",errText?"Try again":"Unlock my gift");b.type="submit";
+      f.appendChild(inp);f.appendChild(b);
+      if(errText)box.appendChild(msg);
+      box.appendChild(f);
+      if(!errText)box.appendChild(msg);
+      box.appendChild(el("p","fb-fine","By joining, you're happy to get emails from me. You can leave any time with the link at the bottom of each one."));
+      f.addEventListener("submit",function(e){
+        e.preventDefault(); var em=inp.value.trim();
+        if(!EMAIL_RE.test(em)){msg.className="fb-msg err";msg.textContent="Please check your email address.";inp.focus();return}
+        b.disabled=true;b.textContent="Unlocking...";msg.textContent="";
+        unlockGift(em,errText?"retry":"feedback_first").then(function(d){if(d.ok)success(d);else{b.disabled=false;b.textContent="Try again";msg.className="fb-msg err";msg.textContent=d.error==="bad_email"?"Please check your email address.":"Sorry, that didn't work. Please try again in a minute."}});
+      });
     }
-    if(started){ // they typed their email with the last question
+    function auto(email,promise){
       box.appendChild(el("p","fb-msg","Unlocking your surprise gift..."));
-      started.then(done);
-      return;
+      promise.then(function(d){
+        if(d.ok) success(d);
+        else form(email,d.error==="bad_email"?"Please check your email address.":"Sorry, that didn't work. Please try again in a minute.");
+      });
     }
+    if(started){ auto(started.email,started.promise); return; } // they typed their email with the last question
     if(window.mbEmailThisVisit){ // signed up earlier in this visit
-      box.appendChild(el("p","fb-msg","Unlocking your surprise gift..."));
-      unlockGift(window.mbEmailThisVisit,"signup_first").then(done);
+      auto(window.mbEmailThisVisit,unlockGift(window.mbEmailThisVisit,"signup_first"));
       return;
     }
-    box.appendChild(el("p","fb-giftq","One more step unlocks a surprise gift from me."));
-    box.appendChild(el("p","","Join my list and it's yours."));
-    var f=el("form");f.noValidate=true;f.style.cssText="display:grid;gap:10px";
-    var inp=el("input");inp.type="email";inp.placeholder="Your email address";inp.autocomplete="email";inp.setAttribute("aria-label","Your email address");
-    var b=el("button","pay","Unlock my gift");b.type="submit";
-    f.appendChild(inp);f.appendChild(b);box.appendChild(f);box.appendChild(msg);
-    box.appendChild(el("p","fb-fine","By joining, you're happy to get emails from me. You can leave any time with the link at the bottom of each one."));
-    f.addEventListener("submit",function(e){
-      e.preventDefault(); var em=inp.value.trim();
-      if(!EMAIL_RE.test(em)){msg.className="fb-msg err";msg.textContent="Please check your email address.";inp.focus();return}
-      b.disabled=true;b.textContent="Unlocking...";msg.textContent="";
-      unlockGift(em,"feedback_first").then(function(d){if(d.ok)done(d);else{b.disabled=false;b.textContent="Unlock my gift";msg.className="fb-msg err";msg.textContent=d.error==="bad_email"?"Please check your email address.":"Sorry, that didn't work. Please try again in a minute."}});
-    });
+    form("",null);
   }
 
   function build(mode,host){
@@ -224,7 +233,7 @@
           send(true); finished=true; note.set({feedback:"done"});
           cap("feedback_done",{page:location.pathname,score:answers[Q.rate],with_email:!!em});
           try{window.dispatchEvent(new CustomEvent("mb:feedback-done",{detail:{wrap:wrap,card:card}}))}catch(e){}
-          if(em){window.mbEmailThisVisit=em;unlocking=unlockGift(em,"together")}
+          if(em){window.mbEmailThisVisit=em;unlocking={email:em,promise:unlockGift(em,"together")}}
           step=3; render();
         };
         buttons(function(){return true},go,inp?"Send and unlock my gift":"Send",false);
