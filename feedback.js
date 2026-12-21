@@ -76,6 +76,12 @@
 .fb-mail input[type=email]:focus{outline:none;border-color:var(--c2,#E9E5E1)}
 .fb-mail .fb-fine{font-size:.72rem;color:var(--ink-soft,#A9A39C);margin:0}
 .fb-mail .fb-msg{margin:0;font-size:.9rem;color:#FF9AA8}
+.fb-teaser .fb-card{gap:12px}
+.fb-teaser .fb-gifticon{font-size:2rem;line-height:1;margin:0}
+.fb-teaser .fb-q{font-size:1.12rem}
+.fb-teaser .fb-text{margin:0;font-size:.98rem;line-height:1.45;color:var(--ink,#EEEAE3)}
+.fb-teaser .pay{border:0;cursor:pointer;width:100%}
+.fb-teaser .fb-skip{justify-self:center}
 @media (prefers-reduced-motion:reduce){.fb-pop{transition:none}}
 `;
   var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
@@ -254,10 +260,38 @@
 
   // Lets the sign-up box open the questions straight away ("Share quick feedback")
   var openPop=null;
-  window.mbOpenFeedback=function(){ if(openPop&&document.body.contains(openPop)) return; openPop=build("popup",document.body); };
+  var teaser=null;
+  function closeTeaser(){ if(!teaser) return; var t=teaser; teaser=null; t.classList.remove("open"); setTimeout(function(){t.remove()},600); }
+  window.mbOpenFeedback=function(){ closeTeaser(); if(openPop&&document.body.contains(openPop)) return; openPop=build("popup",document.body); };
+
+  // Gift invite: a few seconds after someone arrives, tell them about the surprise gift
+  function giftWaiting(){ var n=note.get(); return n.gift!=="unlocked"&&n.feedback!=="done"; }
+  // "Maybe later" or × hides the invite for a week
+  function teaserResting(){ var t=note.get().teaser_closed; return !!t&&(Date.now()-Date.parse(t))<7*864e5; }
+  function showTeaser(){
+    if(teaser||(openPop&&document.body.contains(openPop))||!giftWaiting()||teaserResting()) return;
+    var wrap=el("div","fb fb-pop fb-teaser"); wrap.setAttribute("role","dialog"); wrap.setAttribute("aria-label","Surprise gift");
+    var card=el("div","fb-card"); wrap.appendChild(card);
+    var x=el("button","fb-x","×");x.type="button";x.setAttribute("aria-label","Close");card.appendChild(x);
+    card.appendChild(el("p","fb-gifticon","🎁"));
+    card.appendChild(el("p","fb-q","A surprise gift is waiting for you"));
+    card.appendChild(el("p","fb-text","Answer 3 quick questions about my music and join my email list, and I'll send you a free gift. It takes under a minute."));
+    var go=el("button","pay","Get my gift");go.type="button";card.appendChild(go);
+    var later=el("button","fb-skip","Maybe later");later.type="button";card.appendChild(later);
+    function dismiss(how){ cap("gift_invite_closed",{how:how}); note.set({teaser_closed:new Date().toISOString().slice(0,10)}); closeTeaser(); }
+    x.addEventListener("click",function(){dismiss("x")});
+    later.addEventListener("click",function(){dismiss("later")});
+    go.addEventListener("click",function(){ cap("gift_invite_click",{}); window.mbOpenFeedback(); });
+    document.body.appendChild(wrap); teaser=wrap;
+    cap("gift_invite_shown",{page:location.pathname});
+    requestAnimationFrame(function(){requestAnimationFrame(function(){wrap.classList.add("open")})});
+  }
 
   var inline=document.getElementById("feedback-inline");
   if(inline){ build("inline",inline); return; }
+
+  var TEASER_DELAY=8000;
+  if(giftWaiting()&&!teaserResting()) setTimeout(showTeaser,TEASER_DELAY);
 
   // Pop-up mode: once per visit, only for people who reach the bottom and haven't closed or answered it before
   var end=document.getElementById("page-end");
