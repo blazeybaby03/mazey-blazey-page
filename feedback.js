@@ -67,6 +67,15 @@
 .fb-gift .fb-fine{font-size:.72rem;color:var(--ink-soft,#A9A39C)}
 .fb-gift .fb-msg{font-size:.95rem;color:#fff}
 .fb-gift .fb-msg.err{color:#FF9AA8}
+.fb-banner{margin:0;padding:10px 12px;border-radius:14px;font-size:.92rem;line-height:1.35;color:#fff;padding-right:40px;
+  background:linear-gradient(90deg,rgba(255,107,74,.22),rgba(255,46,126,.22),rgba(255,79,216,.22));box-shadow:inset 0 0 0 1px rgba(255,46,126,.45)}
+.fb-banner b{font-weight:700}
+.fb-mail{display:grid;gap:8px}
+.fb-mail label{font-weight:600;font-size:.92rem;color:#fff}
+.fb-mail input[type=email]{width:100%;min-height:48px;padding:0 14px;border-radius:14px;font:inherit;font-size:1rem;color:var(--ink,#EEEAE3);background:rgba(0,0,0,.45);border:1px solid rgba(233,229,225,.18)}
+.fb-mail input[type=email]:focus{outline:none;border-color:var(--c2,#E9E5E1)}
+.fb-mail .fb-fine{font-size:.72rem;color:var(--ink-soft,#A9A39C);margin:0}
+.fb-mail .fb-msg{margin:0;font-size:.9rem;color:#FF9AA8}
 @media (prefers-reduced-motion:reduce){.fb-pop{transition:none}}
 `;
   var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
@@ -90,7 +99,7 @@
       .catch(function(){return {ok:false}});
   }
   window.mbUnlockGift=unlockGift;
-  function giftStep(slot){
+  function giftStep(slot,started){
     var box=el("div","fb-gift"); slot.appendChild(box);
     var msg=el("p","fb-msg"); msg.setAttribute("role","status");
     function done(d){
@@ -101,6 +110,11 @@
       }else{
         box.appendChild(el("p","fb-msg err","Sorry, that didn't work. Please try again in a minute."));
       }
+    }
+    if(started){ // they typed their email with the last question
+      box.appendChild(el("p","fb-msg","Unlocking your surprise gift..."));
+      started.then(done);
+      return;
     }
     if(window.mbEmailThisVisit){ // signed up earlier in this visit
       box.appendChild(el("p","fb-msg","Unlocking your surprise gift..."));
@@ -123,7 +137,7 @@
   }
 
   function build(mode,host){
-    var answers={}, sub=uuid(), step=0, sentAny=false, finished=false;
+    var answers={}, sub=uuid(), step=0, sentAny=false, finished=false, unlocking=null;
     var wrap=el("div","fb "+(mode==="popup"?"fb-pop":"fb-inline"));
     if(mode==="popup"){wrap.setAttribute("role","dialog");wrap.setAttribute("aria-label","Quick feedback")}
     var card=el("div","fb-card"); wrap.appendChild(card);
@@ -151,6 +165,12 @@
       card.textContent="";
       if(mode==="popup"){var x=el("button","fb-x","×");x.type="button";x.setAttribute("aria-label","Close");x.addEventListener("click",close);card.appendChild(x)}
       card.appendChild(el("p","fb-step",finished?"Thank you":("Quick feedback · "+(step+1)+" of 3")));
+      if(!finished&&note.get().gift!=="unlocked"){
+        var bn=el("p","fb-banner");bn.appendChild(document.createTextNode("🎁 "));
+        bn.appendChild(el("b","","Unlock a surprise gift from me."));
+        bn.appendChild(document.createTextNode(" Answer these 3 quick questions and join my email list."));
+        card.appendChild(bn);
+      }
     }
     function buttons(canNext,onNext,label,skippable){
       var row=el("div","fb-row");
@@ -187,17 +207,31 @@
         card.appendChild(el("p","fb-q",QUESTIONS[2].question));
         var ta=el("textarea");ta.placeholder="Anything at all, big or small";ta.maxLength=1000;ta.value=answers[Q.better]||"";ta.setAttribute("aria-label",QUESTIONS[2].question);
         card.appendChild(ta);
-        buttons(function(){return true},function(skip){
+        var inp=null, emsg=null;
+        if(!window.mbEmailThisVisit&&note.get().gift!=="unlocked"){
+          var mail=el("div","fb-mail");
+          var lb=el("label","","Your email, to join my list and get your gift");
+          inp=el("input");inp.type="email";inp.id="fb-email-"+mode;inp.placeholder="Your email address";inp.autocomplete="email";lb.htmlFor=inp.id;
+          emsg=el("p","fb-msg");emsg.setAttribute("role","status");
+          mail.appendChild(lb);mail.appendChild(inp);mail.appendChild(emsg);
+          mail.appendChild(el("p","fb-fine","By joining, you're happy to get emails from me. You can leave any time with the link at the bottom of each one."));
+          card.appendChild(mail);
+        }
+        var go=function(skip){
+          var em=inp?inp.value.trim():"";
+          if(em&&!EMAIL_RE.test(em)){emsg.textContent="Please check your email address.";inp.focus();return}
           var t=ta.value.trim(); if(!skip&&t)answers[Q.better]=t; else delete answers[Q.better];
           send(true); finished=true; note.set({feedback:"done"});
-          cap("feedback_done",{page:location.pathname,score:answers[Q.rate]});
+          cap("feedback_done",{page:location.pathname,score:answers[Q.rate],with_email:!!em});
           try{window.dispatchEvent(new CustomEvent("mb:feedback-done",{detail:{wrap:wrap,card:card}}))}catch(e){}
+          if(em){window.mbEmailThisVisit=em;unlocking=unlockGift(em,"together")}
           step=3; render();
-        },"Send",true);
+        };
+        buttons(function(){return true},go,inp?"Send and unlock my gift":"Send",false);
       }else{
         card.appendChild(el("p","fb-q","Thank you, this really helps me."));
         card.appendChild(el("p","fb-thanks","I read every answer."));
-        var slot=el("div","fb-after");card.appendChild(slot); giftStep(slot);
+        var slot=el("div","fb-after");card.appendChild(slot); giftStep(slot,unlocking);
         if(mode==="popup"){var d=el("button","fb-skip","Close");d.type="button";d.addEventListener("click",close);card.appendChild(d)}
       }
     }
