@@ -249,9 +249,28 @@ h1{
 .latest .art{position:relative}
 .latest .cover-lg{width:100%;height:auto;aspect-ratio:1;border-radius:16px;object-fit:cover;display:block;box-shadow:0 14px 30px rgba(0,0,0,.6),0 0 0 1px rgba(233,229,225,.16)}
 .latest .new{position:absolute;top:10px;right:10px;font-family:var(--headline);font-weight:900;font-size:.7rem;letter-spacing:.14em;color:#fff;padding:5px 9px;border-radius:8px;background:linear-gradient(90deg,var(--coral),var(--hot),var(--pink));box-shadow:0 4px 14px rgba(255,46,126,.5)}
-.latest .row{display:flex;align-items:center;justify-content:space-between;gap:14px}
 .latest .title{font-size:1.25rem}
-.latest .ctl.play{flex:none}
+
+.latest .intro{margin:0;font-size:1.08rem;line-height:1.35;color:var(--ink);text-wrap:balance}
+.play-big{
+  display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:68px;border:0;border-radius:18px;cursor:pointer;
+  font-family:var(--headline);font-weight:900;font-size:1.25rem;letter-spacing:.12em;text-transform:uppercase;color:#fff;
+  background:linear-gradient(180deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,.06) 48%,transparent 50%),linear-gradient(180deg,#E23140 0%,#D92332 50%,#B51D2A 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 4px rgba(59,9,13,.4),0 12px 30px rgba(217,35,50,.45);
+  transition:transform .15s,filter .2s;
+}
+.play-big:hover{filter:brightness(1.07)}
+.play-big:active{transform:scale(.985)}
+.play-big svg{width:30px;height:30px;fill:currentColor;flex:none}
+.songs{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.song{
+  display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:12px;width:100%;padding:7px 12px 7px 7px;border:0;border-radius:14px;cursor:pointer;
+  text-align:left;font:inherit;font-weight:600;color:var(--ink);background:rgba(255,255,255,.03);transition:background .2s;
+}
+.song:hover{background:rgba(255,255,255,.08)}
+.song.on{background:rgba(255,46,126,.12);box-shadow:inset 0 0 0 1px rgba(255,46,126,.45)}
+.song img{width:44px;height:44px;border-radius:9px;display:block}
+.song-len{font-size:.82rem;color:var(--ink-soft);font-variant-numeric:tabular-nums}
 
 /* small chrome divider above the footer */
 footer{text-align:center;font-size:.72rem;color:var(--ink-soft);letter-spacing:.14em;text-transform:uppercase;margin-top:10px;display:grid;justify-items:center;gap:14px}
@@ -287,28 +306,31 @@ a:focus-visible,button:focus-visible,.bar:focus-visible{outline:2px solid var(--
   </header>
 
 
-  <!-- LATEST RELEASE: swap this song (and the "latest" list in the script below) each time a new track comes out. -->
+  <!-- LATEST RELEASE: swap these songs (and the "latest" list in the script below) each time new music comes out.
+       Songs marked full:true in that list play all the way through; the rest are 30 second previews. -->
   <section class="glass player latest" data-player="latest" aria-labelledby="latest-h">
     <p class="eyebrow"><span class="badge" id="latest-h">Latest release</span><span>Out now</span></p>
-    <div class="art"><img class="cover-lg cover" src="img/still-got-a-pulse.jpg" alt="Cover art for Still Got a Pulse" width="720" height="720"><span class="new">NEW</span></div>
-    <div class="row">
-      <div class="meta">
-        <p class="title">Still Got a Pulse</p>
-        <p class="genre">Dancefloor Drum &amp; Bass</p>
-        <a class="full" href="https://suno.com/s/pkdLmjttrCPbUmbq" target="_blank" rel="noopener">Hear the full song on Suno</a>
-      </div>
-      <button class="ctl play" aria-label="Play preview"><svg viewBox="0 0 24 24" class="playIco"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+    <p class="intro">Made two songs for New Year's and neither of them is quiet.</p>
+    <div class="art"><img class="cover-lg cover" src="img/double-drop.jpg" alt="Cover art for Double Drop" width="880" height="880"><span class="new">NEW</span></div>
+    <div class="meta">
+      <p class="title">Double Drop</p>
+      <p class="genre">Hard Techno</p>
     </div>
-    <div class="bar" role="slider" tabindex="0" aria-label="Preview position" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0"><span class="fill"></span></div>
-    <div class="times"><span class="cur">0:00</span><span class="dur">0:30</span></div>
-    <p class="note" hidden>This preview couldn't play. Tap "Hear the full song on Suno" to listen.</p>
-    <audio preload="metadata"></audio>
+    <button class="play play-big" aria-label="Play Double Drop"><svg viewBox="0 0 24 24" class="playIco" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span class="play-label">Play</span></button>
+    <div class="bar" role="slider" tabindex="0" aria-label="Song position" aria-valuemin="0" aria-valuemax="161" aria-valuenow="0"><span class="fill"></span></div>
+    <div class="times"><span class="cur">0:00</span><span class="dur">2:41</span></div>
+    <ol class="songs">
+      <li><button class="song on" aria-current="true"><img src="img/double-drop.jpg" alt="" width="44" height="44"><span class="song-name">Double Drop</span><span class="song-len">2:41</span></button></li>
+      <li><button class="song"><img src="img/riding-a-wave.jpg" alt="" width="44" height="44"><span class="song-name">Riding a Wave</span><span class="song-len">2:52</span></button></li>
+    </ol>
+    <p class="note" hidden>That didn't load, sorry. Check your internet and hit play again.</p>
+    <audio preload="none"></audio>
   </section>
 
   <nav class="links" aria-label="Listen and follow">
     <a class="btn" href="https://suno.com/@mazey_blazey" data-track="Suno" target="_blank" rel="noopener">
       <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v10.6A4 4 0 1 0 14 17V8h5V3z"/></svg></span>
-      <span class="label">Listen on Suno<small>All 8 songs, newest first</small></span><span class="arrow">↗</span>
+      <span class="label">Listen on Suno<small>All my songs, newest first</small></span><span class="arrow">↗</span>
     </a>
     <a class="btn" href="https://soundcloud.com/mazey_blazey" data-track="SoundCloud" target="_blank" rel="noopener">
       <span class="ico"><svg viewBox="0 0 36 24"><path d="M17 8a8 8 0 0 1 14 4 5 5 0 0 1 0 10H17Z"/><path d="M3 16h2v6H3zm4-3h2v9H7zm4-2h2v11h-2z"/></svg></span>
@@ -356,7 +378,7 @@ a:focus-visible,button:focus-visible,.bar:focus-visible{outline:2px solid var(--
     </div>
     <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
     <p class="note" hidden>This preview couldn't play. Tap "Hear the full song on Suno" to listen.</p>
-    <audio preload="metadata"></audio>
+    <audio preload="none"></audio>
   </section>
 
   <section class="glass newsletter" id="newsletter" aria-labelledby="nl-h">
@@ -390,10 +412,11 @@ a:focus-visible,button:focus-visible,.bar:focus-visible{outline:2px solid var(--
 
 <script>
 (function(){
-  // LATEST: the newest release (one song). TOP: the 3 most-loved songs this month.
+  // LATEST: the newest release. full:true plays the whole song (len = its length in seconds). TOP: the 3 most-loved songs this month.
   var lists={
     latest:[
-      {title:"Still Got a Pulse",genre:"Dancefloor Drum & Bass",cover:"img/still-got-a-pulse.jpg",src:"audio/still-got-a-pulse.mp3",url:"https://suno.com/s/pkdLmjttrCPbUmbq"}
+      {title:"Double Drop",genre:"Hard Techno",cover:"img/double-drop.jpg",src:"audio/double-drop.mp3",full:true,len:161},
+      {title:"Riding a Wave",genre:"Hard Techno",cover:"img/riding-a-wave.jpg",src:"audio/riding-a-wave.mp3",full:true,len:172}
     ],
     top:[
       {title:"red light, green heart",genre:"Soulful House",cover:"img/red-light-green-heart.jpg",src:"audio/red-light-green-heart.mp3",url:"https://suno.com/song/d89a4a70-96c7-46a8-82b7-41f2d4b1d2d9"},
@@ -406,63 +429,113 @@ a:focus-visible,button:focus-visible,.bar:focus-visible{outline:2px solid var(--
   function fmt(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
   // Visit counter (PostHog): counts song plays and "full song" clicks by song name and spot on the page
   function track(name,props){try{if(window.posthog&&window.posthog.capture)window.posthog.capture(name,props)}catch(e){}}
+  // The gift pop-ups in feedback.js wait for this: someone has listened to 30 seconds of music, or a whole preview
+  var listened=0;
+  function heard(){if(window.mbHeard)return;window.mbHeard=true;window.dispatchEvent(new Event("mb:heard"))}
   function makePlayer(root){
-    var spot=root.getAttribute("data-player"), tracks=lists[spot], i=0, playing=false;
+    var spot=root.getAttribute("data-player"), tracks=lists[spot], i=0, playing=false, counted=false, last=0;
     var q=function(c){return root.querySelector("."+c)};
     var audio=root.querySelector("audio"), dots=q("dots")?q("dots").children:[], art=q("now")||q("art");
+    var songs=root.querySelectorAll(".song");
     var self={pause:pause};
-    function setIcon(p){q("playIco").innerHTML=p?PAUSE:PLAY;q("play").setAttribute("aria-label",p?"Pause preview":"Play preview")}
+    function setIcon(p){
+      q("playIco").innerHTML=p?PAUSE:PLAY;
+      q("play").setAttribute("aria-label",(p?"Pause ":"Play ")+(tracks[i].full?tracks[i].title:"preview"));
+      if(q("play-label")) q("play-label").textContent=p?"Pause":"Play";
+    }
+    // How much of the song plays: all of it for full songs, 30 seconds for previews
+    function length(){var t=tracks[i];return t.full?(audio.duration||t.len):Math.min(PREVIEW,audio.duration||PREVIEW)}
+    // Previews count every tap on play (as before). Full songs count once each, so pausing doesn't add plays.
+    function countPlay(auto){
+      var t=tracks[i]; if(t.full&&counted) return; counted=true;
+      var props={song:t.title,spot:spot}; if(t.full){props.full=true;props.auto=!!auto}
+      track("song_play",props);
+    }
     function load(n,autoplay){
       i=(n+tracks.length)%tracks.length; var t=tracks[i];
       if(tracks.length>1){art.classList.add("swap");setTimeout(function(){art.classList.remove("swap")},250)}
       q("cover").src=t.cover; q("cover").alt="Cover art for "+t.title;
-      q("title").textContent=t.title; q("genre").textContent=t.genre; q("full").href=t.url;
+      q("title").textContent=t.title; q("genre").textContent=t.genre; if(q("full")) q("full").href=t.url;
       if(q("count")) q("count").textContent=(i+1)+" / "+tracks.length;
       for(var d=0;d<dots.length;d++) dots[d].className=d===i?"on":"";
-      q("note").hidden=true; q("fill").style.width="0"; q("cur").textContent="0:00"; q("dur").textContent=fmt(PREVIEW);
-      audio.src=t.src;
+      songs.forEach(function(b,k){b.classList.toggle("on",k===i);if(k===i)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current")});
+      q("note").hidden=true; q("fill").style.width="0"; q("cur").textContent="0:00"; q("dur").textContent=fmt(t.full?t.len:PREVIEW);
+      q("bar").setAttribute("aria-valuemax",t.full?t.len:PREVIEW); q("bar").setAttribute("aria-valuenow",0);
+      counted=false; last=0;
+      audio.src=t.src; // preload="none", so nothing downloads until play
       if(autoplay) play(); else {playing=false;setIcon(false)}
     }
     function play(){
       players.forEach(function(p){if(p!==self)p.pause()});
+      q("note").hidden=true;
+      if(audio.error) audio.load(); // try again after a failed download
+      playing=true;setIcon(true);
       var pr=audio.play();
-      if(pr&&pr.then){pr.then(function(){playing=true;setIcon(true)}).catch(function(){playing=false;setIcon(false);q("note").hidden=false})}
+      // AbortError only means it was paused or swapped for another song while still loading
+      if(pr&&pr.catch)pr.catch(function(e){if(e&&e.name==="AbortError")return;playing=false;setIcon(false);q("note").hidden=false});
     }
     function pause(){audio.pause();playing=false;setIcon(false)}
     // After a preview ends: "Liked it? Hear the full song · Get new songs first"
     var after=document.createElement("p"); after.className="after"; after.hidden=true; root.appendChild(after);
     function showAfter(t){
+      if(t.full){
+        after.textContent="So, which one's yours? ";
+        var s=document.createElement("a"); s.href="#newsletter"; s.textContent="Get the next one first";
+        s.addEventListener("click",function(){track("preview_end_click",{song:t.title,to:"signup",spot:spot})});
+        after.appendChild(s); reveal(t); return;
+      }
       after.textContent="Liked it? ";
       var a=document.createElement("a"); a.href=t.url; a.target="_blank"; a.rel="noopener"; a.textContent="Hear the full song";
       a.addEventListener("click",function(){track("preview_end_click",{song:t.title,to:"suno",spot:spot})});
       var b=document.createElement("a"); b.href="#newsletter"; b.textContent="Get new songs first";
       b.addEventListener("click",function(){track("preview_end_click",{song:t.title,to:"signup",spot:spot})});
       after.appendChild(a); after.appendChild(document.createTextNode(" · ")); after.appendChild(b);
+      reveal(t);
+    }
+    function reveal(t){
       after.hidden=false; requestAnimationFrame(function(){after.classList.add("show")});
       track("preview_end_shown",{song:t.title,spot:spot});
     }
-    function finished(){showAfter(tracks[i]);if(tracks.length>1)load(i+1,true);else{pause();audio.currentTime=0;q("fill").style.width="0";q("cur").textContent="0:00"}}
-    q("full").addEventListener("click",function(){track("full_song_click",{song:tracks[i].title,spot:spot})});
-    q("play").addEventListener("click",function(){if(!playing)track("song_play",{song:tracks[i].title,spot:spot})});
-    q("play").addEventListener("click",function(){playing?pause():play()});
+    function finished(){
+      heard();
+      var t=tracks[i];
+      if(t.full){ // full songs: straight into the next one, then stop after the last
+        track("song_finished",{song:t.title,spot:spot});
+        if(i<tracks.length-1){load(i+1,true);countPlay(true)}
+        else{showAfter(t);load(0,false)}
+        return;
+      }
+      showAfter(t);
+      if(tracks.length>1)load(i+1,true);else{pause();audio.currentTime=0;q("fill").style.width="0";q("cur").textContent="0:00"}
+    }
+    if(q("full")) q("full").addEventListener("click",function(){track("full_song_click",{song:tracks[i].title,spot:spot})});
+    q("play").addEventListener("click",function(){if(playing)pause();else{countPlay();play()}});
+    songs.forEach(function(b,k){b.addEventListener("click",function(){
+      if(k===i){if(!playing){countPlay();play()}return}
+      load(k,true);countPlay();
+    })});
     if(q("prev")) q("prev").addEventListener("click",function(){load(i-1,playing)});
     if(q("next")) q("next").addEventListener("click",function(){load(i+1,playing)});
     audio.addEventListener("error",function(){if(audio.getAttribute("src")){q("note").hidden=false;playing=false;setIcon(false)}});
     audio.addEventListener("timeupdate",function(){
-      var len=Math.min(PREVIEW,audio.duration||PREVIEW);
-      if(audio.currentTime>=len){audio.currentTime=0;finished();return}
+      var len=length(), step=audio.currentTime-last; last=audio.currentTime;
+      if(step>0&&step<2&&(listened+=step)>=30) heard();
+      if(!tracks[i].full&&audio.currentTime>=len){audio.currentTime=0;finished();return}
       q("fill").style.width=(audio.currentTime/len*100)+"%";
       q("cur").textContent=fmt(audio.currentTime);q("dur").textContent=fmt(len);
       q("bar").setAttribute("aria-valuenow",Math.floor(audio.currentTime));
     });
     audio.addEventListener("ended",finished);
+    // Keep the button right when the phone itself pauses or resumes (lock screen, headphones, a call)
+    audio.addEventListener("pause",function(){if(audio.paused&&!audio.ended){playing=false;setIcon(false)}});
+    audio.addEventListener("playing",function(){playing=true;setIcon(true)});
     q("bar").addEventListener("click",function(e){
-      var r=this.getBoundingClientRect(),len=Math.min(PREVIEW,audio.duration||PREVIEW);
+      var r=this.getBoundingClientRect(),len=length();
       if(audio.duration) audio.currentTime=(e.clientX-r.left)/r.width*len;
     });
     q("bar").addEventListener("keydown",function(e){
       if(!audio.duration)return;
-      if(e.key==="ArrowRight")audio.currentTime=Math.min(audio.currentTime+5,PREVIEW);
+      if(e.key==="ArrowRight")audio.currentTime=Math.min(audio.currentTime+5,length());
       if(e.key==="ArrowLeft")audio.currentTime=Math.max(audio.currentTime-5,0);
     });
     players.push(self);
