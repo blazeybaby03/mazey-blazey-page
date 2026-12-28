@@ -193,6 +193,12 @@ h1{
 .btn.shop small{color:rgba(255,240,240,.85)}
 .btn.shop .arrow{color:#fff}
 
+/* ---------- New playlist: small card under the latest release ---------- */
+.playlist{padding:16px;display:grid;gap:14px}
+.playlist .pitch{margin:4px 0 0;font-size:.95rem;line-height:1.35;color:var(--ink);opacity:.88}
+.playlist .title{text-wrap:balance}
+.playlist .pay{min-height:48px}
+
 /* ---------- Support + newsletter ---------- */
 .support,.newsletter{padding:20px 18px;display:grid;gap:12px;text-align:center}
 .newsletter{scroll-margin-top:16px}
@@ -327,6 +333,19 @@ a:focus-visible,button:focus-visible,.bar:focus-visible{outline:2px solid var(--
     <audio preload="none"></audio>
   </section>
 
+  <!-- NEW PLAYLIST: the newest EMB Studio playlist on Gumroad. Songs stay in the card above. -->
+  <section class="glass playlist" aria-labelledby="playlist-h">
+    <p class="eyebrow"><span>New playlist</span><span>34 min</span></p>
+    <div class="now">
+      <img class="cover" src="img/tech-house-1.jpg" alt="Cover art for Tech-House Playlist #1" width="96" height="96">
+      <div class="meta">
+        <p class="title" id="playlist-h">Tech-House Playlist #1</p>
+        <p class="pitch">Eight tech house tracks and not one person singing. From A$3.</p>
+      </div>
+    </div>
+    <a class="pay" href="https://embstudioau.gumroad.com/l/tech-house-1?utm_source=embstudioau&amp;utm_medium=link_page&amp;utm_campaign=tech_house_1" data-track="Tech-House Playlist #1" target="_blank" rel="noopener">Get the playlist</a>
+  </section>
+
   <nav class="links" aria-label="Listen and follow">
     <a class="btn" href="https://suno.com/@mazey_blazey" data-track="Suno" target="_blank" rel="noopener">
       <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v10.6A4 4 0 1 0 14 17V8h5V3z"/></svg></span>
@@ -338,7 +357,7 @@ a:focus-visible,button:focus-visible,.bar:focus-visible{outline:2px solid var(--
     </a>
     <a class="btn shop" href="store.html" data-track="Shop">
       <span class="ico"><svg viewBox="0 0 24 24"><path d="M6 7V6a6 6 0 0 1 12 0v1h3l-1.5 15h-15L3 7Zm2 0h8V6a4 4 0 0 0-8 0Z"/></svg></span>
-      <span class="label">Shop<small>EMB Studio Store: Deep Focus mixes</small></span><span class="arrow">→</span>
+      <span class="label">Shop<small>EMB Studio Store: playlists and mixes</small></span><span class="arrow">→</span>
     </a>
     <a class="btn" href="https://x.com/mazey_blazey" data-track="X" target="_blank" rel="noopener">
       <span class="ico"><svg viewBox="0 0 24 24"><path d="M2 2h5.5l5.4 7.2L19 2h3l-7.7 9 8 11h-5.5l-6-8-6.8 8H1l8.4-9.8L2 2Zm4 2 12 16h1.8L7.8 4Z"/></svg></span>
