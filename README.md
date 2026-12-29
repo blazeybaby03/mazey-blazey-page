@@ -26,13 +26,13 @@ To undo a change that went live, open the merged pull request and press **Revert
 | --- | --- |
 | `index.html` | The page itself, including the song list for the player |
 | `img/` | Photos, song covers and the PayPal logo |
-| `audio/` | 30 second song previews (MP3) |
+| `audio/` | Full songs for the latest release, 30 second previews for the rest (MP3) |
 | `scripts/check_site.py` | The safety check |
 | `.github/workflows/` | Tells GitHub when to run the safety check |
 
 ## Size limits
 
-Pictures up to 400 KB, song clips up to 1.5 MB, page up to 200 KB.
+Pictures up to 400 KB, songs up to 7 MB, page up to 200 KB.
 Change them at the top of `scripts/check_site.py`.
 
 ## Ideas to automate later

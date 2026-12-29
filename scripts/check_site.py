@@ -19,7 +19,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 LIMITS = {  # biggest size allowed, in kilobytes
     ".html": 200,
     ".jpg": 400, ".jpeg": 400, ".png": 400, ".webp": 400, ".gif": 400, ".svg": 200,
-    ".mp3": 1500, ".m4a": 1500,
+    ".mp3": 7000,  # room for a full song (previews are about 500 KB)
+    ".m4a": 1500,
 }
 LOCAL = re.compile(r"""(?:src|href)\s*=\s*["']([^"'#?]+)|["']((?:\./)?(?:img|audio|fonts?)/[^"'#?]+)["']""")
 OUTSIDE = re.compile(r"""href\s*=\s*["'](https?://[^"']+)["']""")

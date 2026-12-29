@@ -264,7 +264,7 @@
   function closeTeaser(){ if(!teaser) return; var t=teaser; teaser=null; t.classList.remove("open"); setTimeout(function(){t.remove()},600); }
   window.mbOpenFeedback=function(){ closeTeaser(); if(openPop&&document.body.contains(openPop)) return; openPop=build("popup",document.body); };
 
-  // Gift invite: a few seconds after someone arrives, tell them about the surprise gift
+  // Gift invite: a few seconds after someone has listened to some music, tell them about the surprise gift
   function giftWaiting(){ var n=note.get(); return n.gift!=="unlocked"&&n.feedback!=="done"; }
   // "Maybe later" or × hides the invite for a week
   function teaserResting(){ var t=note.get().teaser_closed; return !!t&&(Date.now()-Date.parse(t))<7*864e5; }
@@ -291,7 +291,9 @@
   if(inline){ build("inline",inline); return; }
 
   var TEASER_DELAY=8000;
-  if(giftWaiting()&&!teaserResting()) setTimeout(showTeaser,TEASER_DELAY);
+  // On the main page both pop-ups wait until some music has been heard (index.html sends "mb:heard")
+  function afterMusic(fn){ if(window.mbHeard) fn(); else window.addEventListener("mb:heard",fn,{once:true}); }
+  if(giftWaiting()&&!teaserResting()) afterMusic(function(){ setTimeout(showTeaser,TEASER_DELAY); });
 
   // Pop-up mode: once per visit, only for people who reach the bottom and haven't closed or answered it before
   var end=document.getElementById("page-end");
@@ -300,5 +302,5 @@
   var io=new IntersectionObserver(function(es){
     if(es.some(function(e){return e.isIntersecting})){io.disconnect();setTimeout(function(){var m=note.get();if(m.feedback!=="closed"&&m.feedback!=="done")window.mbOpenFeedback()},800)}
   });
-  io.observe(end);
+  afterMusic(function(){ io.observe(end); });
 })();
