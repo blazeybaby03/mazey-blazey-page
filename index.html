@@ -38,7 +38,7 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-html{background:var(--bg)}
+html{background:var(--bg);overflow-x:clip} /* with body's clip, stops the hero glow making the page too wide on phones */
 body{
   margin:0;min-height:100vh;color:var(--ink);font-family:var(--body);font-weight:500;font-size:17px;line-height:1.45;
   -webkit-font-smoothing:antialiased;overflow-x:clip;
